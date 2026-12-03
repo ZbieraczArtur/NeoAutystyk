@@ -4322,44 +4322,11 @@
     "id": "ideology:faszyzm",
     "key": "Faszyzm",
     "name": "Faszyzm",
-    "description": "Faszyści wierzą, że państwo stanowi najwyższą wartość etyczną i duchową, która nadaje sens ludzkiej egzystencji i dominuje nad interesami jednostki. Postulują model totalitarny, w którym nie istnieje wyraźny podział na sferę prywatną i publiczną, a każda aktywność obywatela powinna być podporządkowana celom narodowym. Państwo w tej wizji pełni rolę aktywnego wychowawcy narodu, dążąc do pełnej integracji mas poprzez system wspólnych mitów, rytuałów oraz świeckiej religii politycznej.\n\nOpowiadają się za autorytarnym systemem wodzostwa (Führerprinzip), w którym cała władza emanuje z charyzmatycznego lidera posiadającego monopol na interpretację woli narodu. Ich wizja gospodarcza opiera się na korporacjonizmie, traktowanym jako „trzecia droga” między kapitalizmem a socjalizmem. W tym modelu klasy społeczne nie konkurują ze sobą, lecz współpracują jako części organicznej całości pod nadzorem państwa, co ma służyć osiągnięciu narodowej autarkii i potęgi militarnej.\n\nNa polu kwestii społecznych faszyzm promuje wartości walki, heroizmu i poświęcenia, uznając konflikt za naturalny i niezbędny motor postępu ludzkości. Odrzuca oświeceniowy racjonalizm i egalitaryzm na rzecz elitaryzmu oraz prymatu emocji i woli nad intelektem. Celem faszyzmu jest ukształtowanie „nowego człowieka” - zdyscyplinowanego wojownika-obywatela, który rezygnuje z indywidualnej wolności na rzecz bezwzględnego posłuszeństwa i mistycznej więzi z organiczną wspólnotą narodową.\n\nPrzedstawiciele: Benito Mussolini (Włochy), Adolf Hitler (Niemcy), Oswald Mosley (Wielka Brytania)",
+    "description": "Faszyzm to rodzina ideologii i ruchów politycznych oparta na koncepcji palingenetycznego ultranacjonalizmu, czyli dążeniu do odrodzenia narodu po okresie postrzeganego kryzysu lub upadku. Jego przesłanki ideowe kształtowały się na przełomie XIX i XX wieku, a jako wyraźne formacje polityczne ugrupowania faszystowskie rozwinęły się przede wszystkim po I wojnie światowej w warunkach kryzysu ładu liberalnego, napięć społecznych oraz obaw przed rewolucją bolszewicką. Ideologie te zakładają podporządkowanie jednostki wspólnocie pojmowanej organicznie, autorytarną władzę przywódcy, organizację korporacyjną oraz nacisk na witalizm, dyscyplinę i czyn.",
     "logo": "images/Ideologie/Faszyzm.png",
     "metadata": {
       "source": "data.json",
       "generatedFromLegacy": true,
-      "migratedAt": "2026-06-24"
-    },
-    "tags": [
-      "Centrowe"
-    ],
-    "tagGroups": {
-      "Rodzina ideologiczna": [
-        "Faszyzm"
-      ],
-      "Sposób koordynacji gospodarki": [],
-      "Model gospodarczy i organizacja rynku": [
-        "Kapitalizm",
-        "Korporacjonizm"
-      ],
-      "Organizacja własności i produkcji": [],
-      "Rola państwa": [],
-      "Podmiotowość społeczna": [],
-      "Metoda przemian politycznych": [
-        "Legalizm"
-      ]
-    },
-    "asOfDate": "27.11.2026"
-  },
-  {
-  "type": "ideology",
-  "id": "ideology:faszyzm",
-  "key": "Faszyzm",
-  "name": "Faszyzm",
-  "description": "Faszyzm to rodzina ideologii i ruchów politycznych oparta na koncepcji palingenetycznego ultranacjonalizmu, czyli dążeniu do odrodzenia narodu po okresie postrzeganego kryzysu lub upadku. Jego przesłanki ideowe kształtowały się na przełomie XIX i XX wieku, a jako wyraźne formacje polityczne ugrupowania faszystowskie rozwinęły się przede wszystkim po I wojnie światowej w warunkach kryzysu ładu liberalnego, napięć społecznych oraz obaw przed rewolucją bolszewicką. Ideologie te zakładają podporządkowanie jednostki wspólnocie pojmowanej organicznie, autorytarną władzę przywódcy, organizację korporacyjną oraz nacisk na witalizm, dyscyplinę i czyn.",
-  "logo": "images/Ideologie/Faszyzm.webp",
-  "metadata": {
-    "source": "data.json",
-    "generatedFromLegacy": true,
     "migratedAt": "2026-12-03"
   },
   "tags": [
@@ -4411,7 +4378,7 @@
   "readings": "Doktryna faszyzmu (La dottrina del fascismo, 1932) – Benito Mussolini i Giovanni Gentile: Oficjalny wykład doktrynalny opublikowany w Enciclopedia Italiana. Przedstawia państwo jako byt o charakterze duchowym i etycznym oraz odrzuca pacyfizm, marksizm i liberalizm parlamentarny.\n\nKarta Pracy (Carta del Lavoro, 1927) – Wielka Rada Faszyzmu / Alfredo Rocco: Podstawowy akt prawno-ustrojowy włoskiego korporatyzmu. Deklaruje współpracę między klasami w ramach narodu, określa pracę jako obowiązek wobec państwa i narodu oraz poddaje życie gospodarcze nadzorowi państwowemu.\n\nLa dottrina politica del fascismo (1925) – Alfredo Rocco: Traktat prawno-polityczny przedstawiający faszyzm jako organiczną i całościową koncepcję społeczeństwa i państwa, przeciwstawianą indywidualizmowi liberalnemu.\n\nOrigini e dottrina del fascismo (1929) – Giovanni Gentile: Filozoficzna monografia ujmująca faszyzm jako ciągłą praktykę polityczną oraz duchowe i moralne urzeczywistnienie narodowej woli i działania.\n\nMein Kampf (1925–1926) – Adolf Hitler: Dwutomowe dzieło programowe narodowego socjalizmu, wykładające rasistowski antysemityzm, koncepcję walki o byt między grupami ludzkimi oraz postulat ekspansji terytorialnej i zdobywania „przestrzeni życiowej” na Wschodzie.\n\nPrograma de la Falange Española (27 Punktów, 1934) – José Antonio Primo de Rivera: Programowy dokument hiszpańskiego ruchu falangistowskiego o profilu narodowo-syndykalistycznym, opowiadający się za państwem korporacyjnym, jednością narodową oraz zastąpieniem konfliktu klasowego i rozwiązań liberalno-kapitalistycznych strukturami podporządkowanymi interesowi narodowemu.\n\nDla legionistów (Pentru legionari, 1936) – Corneliu Zelea Codreanu: Książka łącząca elementy autobiograficzne i programowe rumuńskiego ruchu legionowego, koncentrująca się na idei odnowy moralnej, postawie gotowości do poświęceń oraz kształtowaniu „nowego człowieka”.\n\nJutro żyjemy (Tomorrow We Live, 1938) – Oswald Mosley: Wykład programowy Brytyjskiej Unii Faszystów, przedstawiający koncepcję ustroju korporacyjnego oraz samowystarczalności gospodarczej w ramach Imperium Brytyjskiego.",
   "terms": "Palingeneza (Mit palingenetyczny): Pojęcie politologiczne (rozwijane m.in. przez Rogera Griffina), oznaczające wyobrażenie zbiorowego odrodzenia, ponownych narodzin lub regeneracji wspólnoty narodowej po okresie postrzeganym jako kryzys, rozkład i upadek moralny.\n\nUltranacjonalizm: Forma nacjonalizmu stawiająca naród jako organiczną, nadrzędną i najwyższą wartość wspólnotową oraz odrzucająca liberalne ujęcia uniwersalizmu i równego statusu jednostek niezależnie od przynależności narodowej lub etnicznej.\n\nStatolatria (Kult państwa): Określenie traktowania państwa jako najwyższej wartości oraz nadrzędnej rzeczywistości etycznej i politycznej, wobec której cele i interesy jednostki są podporządkowane.\n\nPaństwo etyczne (Stato etico): Koncepcja teoretyczna rozwijana m.in. przez Giovanniego Gentilego, według której państwo pełni nie tylko funkcję porządkową i prawną, lecz także wychowawczą oraz stanowi wyraz wspólnej woli moralnej.\n\nKorporatyzm (System korporacyjny): Model organizacji społeczno-gospodarczej oparty na korporacjach branżowych zrzeszających przedstawicieli pracy i kapitału pod kontrolą państwa, połączony z ograniczeniem lub zniesieniem niezależnych związków zawodowych oraz rywalizacji partyjnej.\n\nTotalitaryzm (Totalitarismo): Pojęcie użyte najpierw przez krytyków reżimu faszystowskiego, a następnie przejęte przez samych faszystów na określenie dążenia do pełnego podporządkowania życia społecznego, gospodarczego i kulturalnego jednopartyjnemu państwu.\n\nZasada wodzostwa (Führerprinzip / Duce): Zasada organizacyjna opierająca autorytet władzy na jednoosobowym, charyzmatycznym przywództwie, którego decyzje stanowią główny punkt odniesienia dla aparatu państwowego i partyjnego.\n\nSquadristi / Ras: Uzbrojone oddziały paramilitarne włoskiego ruchu faszystowskiego (tzw. czarne koszule) oraz ich lokalni dowódcy terenowi (ras), odgrywający istotną rolę w stosowaniu przemocy politycznej i przejmowaniu władzy lokalnej oraz państwowej we Włoszech.\n\nParafaszyzm: Termin politologiczny oznaczający reżimy autorytarne (np. dyktatury wojskowe lub konserwatywne), które przejmowały niektóre elementy symboliki, estetyki lub retoryki ruchów faszystowskich, nie przeprowadzając jednak głębokiej przebudowy ustrojowej i społecznej charakterystycznej dla faszyzmu.\n\nNeofaszyzm / Postfaszyzm: Określenie powojennych nurtów, ugrupowań i reinterpretacji nawiązujących do tradycji faszystowskiej lub przekształcających jej główne motywy ideowe w nowych warunkach politycznych i historycznych.",
   "asOfDate": "03.12.2026"
-},
+  },
   {
     "type": "ideology",
     "id": "ideology:faszyzm-wloski",
