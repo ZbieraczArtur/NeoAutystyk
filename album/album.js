@@ -24,6 +24,8 @@
   let tagLogic = 'or';
   let minimumTags = 1;
   let savedScrollY = 0;
+  const profileHistory = [];
+  let currentProfileId = null;
   let favorites = new Set();
   try { favorites = new Set(JSON.parse(localStorage.getItem('neoAutystykFavorites') || '[]')); } catch (_) { /* local storage can be unavailable */ }
 
@@ -49,7 +51,7 @@
 
   function findProfile(reference) {
     const normalized = String(reference || '').trim().toLocaleLowerCase('pl');
-    return allProfiles().find(profile => [profileId(profile), profile.id, profile.key, profile.name]
+    return allProfiles().find(profile => [profileId(profile), profile.id, profile.key, profile.name, ...(profile.aliases || [])]
       .some(value => String(value || '').trim().toLocaleLowerCase('pl') === normalized));
   }
 
@@ -203,6 +205,7 @@
     host.replaceChildren();
     const entries = [];
     if ($('#album-search').value.trim()) entries.push(['search', `Szukaj: ${$('#album-search').value.trim()}`]);
+    if ($('#album-strict-search').checked) entries.push(['strict', 'Tryb ścisły']);
     if ($('#album-year').value.trim()) entries.push(['year', `Rok: ${$('#album-year').value.trim()}`]);
     if ($('#album-with-image').checked) entries.push(['image', 'Tylko ze zdjęciem']);
     if ($('#album-favorites-only').checked) entries.push(['favorites', 'Tylko zapisane']);
@@ -218,6 +221,7 @@
       chip.type = 'button'; chip.setAttribute('aria-label', `Usuń filtr: ${label}`);
       chip.onclick = () => {
         if (key === 'search') $('#album-search').value = '';
+        else if (key === 'strict') $('#album-strict-search').checked = false;
         else if (key === 'year') { $('#album-year').value = ''; updateYearStatus(); }
         else if (key === 'image') $('#album-with-image').checked = false;
         else if (key === 'favorites') $('#album-favorites-only').checked = false;
@@ -297,11 +301,14 @@
     const validYear = !year || Boolean(window.NeoTagCatalog?.parseYearQuery(year));
     const imageOnly = $('#album-with-image').checked;
     const favoritesOnly = $('#album-favorites-only').checked;
+    const strictSearch = $('#album-strict-search').checked;
     const sort = $('#album-sort').value;
     const result = profiles().filter(profile => {
       const fields = Object.keys(LABELS[profile.type] || {});
-      const haystack = [profile.name, profile.description, ...fields.map(field => profileText(profile[field])), ...profileTags(profile)]
-        .join(' ').toLocaleLowerCase('pl');
+      const searchFields = strictSearch
+        ? [profile.id, profile.key, profile.name]
+        : [profile.name, profile.description, ...fields.map(field => profileText(profile[field])), ...profileTags(profile)];
+      const haystack = searchFields.filter(value => value !== null && value !== undefined).join(' ').toLocaleLowerCase('pl');
       return validYear && (!query || haystack.includes(query)) && (!imageOnly || profile.logo) && (!favoritesOnly || favorites.has(profileId(profile))) && (!year || window.NeoTagCatalog.matchesYear(profile, year)) && matchesSelectedTags(profile);
     });
     result.sort((a, b) => {
@@ -359,9 +366,12 @@
     });
   }
 
-  function openProfile(id) {
-    const profile = allProfiles().find(item => profileId(item) === id);
+  function openProfile(id, { fromHistory = false } = {}) {
+    const profile = findProfile(id);
     if (!profile) return;
+    const nextProfileId = profileId(profile);
+    if (currentProfileId && currentProfileId !== nextProfileId && !fromHistory) profileHistory.push(currentProfileId);
+    currentProfileId = nextProfileId;
     view.replaceChildren(); view.className = 'profile-full';
     const hero = make('header', 'profile-hero');
     const heroMedia = make('div', 'profile-hero-media'); heroMedia.append(image(profile, 'profile-hero-image'));
@@ -376,12 +386,14 @@
     const heroDate = dateBadge(profile, 'profile-as-of-badge--detail');
     if (heroDate) heroCopy.append(heroDate);
     const actions = make('nav', 'profile-actions'); actions.setAttribute('aria-label', 'Akcje profilu');
+    const back = make('button', 'profile-back', 'Wróć do poprzedniego profilu'); back.type = 'button'; back.hidden = profileHistory.length === 0;
+    back.onclick = () => { const previous = profileHistory.pop(); if (previous) openProfile(previous, { fromHistory: true }); };
     const key = encodeURIComponent(profile.key || profile.id || profile.name);
     const simulation = document.createElement('a'); simulation.href = `../index.html?simulate=${key}`; simulation.target = '_blank'; simulation.rel = 'noopener'; simulation.textContent = 'Symuluj w teście ↗';
     const compare = document.createElement('a'); compare.href = `../comparison.html?profile=${key}`; compare.target = '_blank'; compare.rel = 'noopener'; compare.textContent = 'Porównaj ↗';
     const copy = make('button', 'profile-copy-link', 'Kopiuj link'); copy.type = 'button';
     copy.onclick = async () => { const url = new URL(`index.html#${encodeURIComponent(profileId(profile))}`, location.href).href; try { await navigator.clipboard.writeText(url); copy.textContent = 'Skopiowano'; setTimeout(() => { copy.textContent = 'Kopiuj link'; }, 1600); } catch (_) { location.hash = encodeURIComponent(profileId(profile)); copy.textContent = 'Link w pasku adresu'; } };
-    actions.append(simulation, compare, copy); heroCopy.append(actions); hero.append(heroMedia, heroCopy);
+    actions.append(back, simulation, compare, copy); heroCopy.append(actions); hero.append(heroMedia, heroCopy);
     const main = make('main', 'profile-main');
     const sections = LABELS[profile.type] || {};
     let sectionCount = 0;
@@ -398,7 +410,11 @@
     if (info.length) {
       aside.append(make('h2', 'infobox-title', 'Najważniejsze informacje'));
       const dl = document.createElement('dl');
-      info.forEach(([field, value]) => dl.append(make('dt', '', fieldLabel(field)), make('dd', '', profileText(value))));
+      info.forEach(([field, value]) => {
+        const definition = make('dd');
+        appendLinkedText(definition, profileText(value));
+        dl.append(make('dt', '', fieldLabel(field)), definition);
+      });
       aside.append(dl);
     } else aside.append(make('p', 'album-hint', 'Brak dodatkowych informacji.'));
     const layout = make('div', 'profile-layout'); layout.append(main, aside);
@@ -425,6 +441,7 @@
   $('#clear-tags').onclick = () => { selectedTags.clear(); groupLogic.clear(); tagLogic = 'or'; minimumTags = 1; renderTags(); renderGrid(); };
   $('#album-reset').onclick = () => {
     $('#album-search').value = ''; $('#album-year').value = ''; $('#album-sort').value = 'name';
+    $('#album-strict-search').checked = false;
     $('#album-with-image').checked = false; $('#album-favorites-only').checked = false;
     selectedTags.clear(); groupLogic.clear(); tagLogic = 'or'; minimumTags = 1; updateYearStatus(); renderTags(); renderGrid(); $('#album-search').focus();
   };
@@ -439,6 +456,7 @@
   document.querySelectorAll('[name="tag-logic"]').forEach(input => input.addEventListener('change', () => { tagLogic = input.value; renderTags(); renderGrid(); }));
   $('#tag-threshold').addEventListener('input', event => { minimumTags = Number(event.target.value); updateLogicControls(); renderGrid(); });
   $('#album-search').addEventListener('input', renderGrid);
+  $('#album-strict-search').addEventListener('change', renderGrid);
   $('#album-year').addEventListener('input', () => { updateYearStatus(); renderGrid(); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && dialog.open) dialog.close();
@@ -452,12 +470,12 @@
   });
   $('.dialog-close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, savedScrollY); });
+  dialog.addEventListener('close', () => { history.replaceState(null, '', location.pathname + location.search); profileHistory.length = 0; currentProfileId = null; window.scrollTo(0, savedScrollY); });
 
   window.loadPoliticalProfiles({ includeExportCodes: false }).then(data => {
     db = data;
     const hash = decodeURIComponent(location.hash.slice(1));
-    const profile = allProfiles().find(item => [profileId(item), item.id, item.key, item.name].includes(hash));
+    const profile = findProfile(hash);
     if (profile) { active = profile.type; setType(active); openProfile(profileId(profile)); } else setType(active);
   }).catch(error => { console.error('Błąd ładowania bazy profili:', error); root.textContent = 'Nie udało się wczytać bazy profili. Sprawdź, czy pliki w data/political_profiles są dostępne.'; });
 })();
