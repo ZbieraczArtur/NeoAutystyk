@@ -36,7 +36,11 @@
                         }
                     });
                 }
-                return [key, chunks.flat()];
+                // Normalize both array chunks and single-record JSON files.
+                const profiles = chunks.flatMap(chunk => Array.isArray(chunk)
+                    ? chunk
+                    : chunk && typeof chunk === 'object' ? [chunk] : []);
+                return [key, profiles];
             }));
             return {
                 version: manifest.version,
