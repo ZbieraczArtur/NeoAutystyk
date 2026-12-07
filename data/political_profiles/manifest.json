@@ -9,7 +9,12 @@
     "badges": "images/Odznaki"
   },
   "files": {
-    "ideologies": "ideologies.json",
+    "ideologies": [
+      "ideologies_1.json",
+      "ideologies_2.json",
+      "ideologies_3.json",
+      "ideologies_4.json"
+    ],
     "parties": "parties.json",
     "users": "users.json",
     "figures": [
