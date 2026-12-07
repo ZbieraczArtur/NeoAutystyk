@@ -24,6 +24,10 @@
     <section class="album-toolbar" aria-label="Wyszukiwanie i filtry">
       <label class="visually-hidden" for="album-search">Wyszukaj profil</label>
       <input id="album-search" type="search" placeholder="Nazwa, tag, kraj…" autocomplete="off">
+      <label class="strict-search-toggle" for="album-strict-search" title="Szukaj tylko w id, key i name profilu">
+        <input id="album-strict-search" type="checkbox">
+        <span>Tryb ścisły</span>
+      </label>
       <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="album-sidebar">Filtry <span id="filter-badge" class="filter-badge" hidden></span></button>
     </section>
 
