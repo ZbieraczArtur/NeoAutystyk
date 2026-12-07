@@ -87,3 +87,48 @@ SPRAWDZENIE
    Kontrola końcowa: wszystkie 40 plików JSON parsują się poprawnie; 435 profili ma datę asOfDate, 430 kodów znajduje się w osobnej mapie, a żaden rekord profilu nie zawiera już exportCode. Wszystkie 26 skryptów JavaScript przeszły sprawdzenie składni. Ścieżki lokalne w 5 stronach HTML, manifesty profili i 6 części quizu wskazują istniejące pliki. Próba w przeglądarce potwierdziła otwarcie pełnego profilu Ricardo Melli, działanie plakietki daty oraz przejście z Rothbarda do artykułu o libertarianizmie deontologicznym w tym samym oknie. Po przejściu linkiem wyszukiwanie „Murray Rothbard” i zakładka Postacie pozostały aktywne. Sprawdzono też quiz w przeglądarce: panel symulacji jest widoczny po rozpoczęciu testu, lista zawiera 435 opcji (w tym profile z oddzielnej mapy kodów), a symulacja PiS wczytała 53 odpowiedzi.
 
 -----
+
+============================================================
+AKTUALIZACJA RAPORTU — 07.12.2026
+
+1. Naprawa wpisu demoliberalizmu
+   W data/political_profiles/ideologies.json wpis „Liberalizm demokratyczny” kończył się po polu migratedAt, przez co jego tags, infobox i dalsze rozbudowane pola nie należały do obiektu JSON i psuły parsowanie pliku. Przeniesiono granicę zamknięcia tak, aby wszystkie pola pozostały częścią tego samego profilu. Zachowano pełną treść merytoryczną, dotychczasowe id „ideology:liberalizm_demokratyczny”, key „liberalizm_demokratyczny” oraz zgodny z nim wpis w export-codes.json. Dodano aliases: „Demoliberalizm” i „Demokracja liberalna”.
+
+2. Podział i ładowanie ideologii
+   Zachowane 120 ideologii posortowano po polskiej nazwie i rozdzielono równo, po 30 wpisów, do plików data/political_profiles/ideologies_1.json, ideologies_2.json, ideologies_3.json i ideologies_4.json. Dawny pojedynczy plik ideologies.json zastąpiono tymi czterema częściami. data/political_profiles/manifest.json wskazuje teraz wszystkie cztery pliki. Współdzielony loader łączy części z manifestu, a pojedyncze rekordy JSON normalizuje do listy, dzięki czemu zachowuje działanie także dla pliku users.json.
+
+3. Hiperłącza profili
+   W opisach, sekcjach i infoboksach profili dodano odnośniki do istniejących w aplikacji postaci i teoretyków, ideologii oraz polskich partii. Dopasowano też istniejące znaczniki article do profili, gdy cel znajduje się w bazie. Renderer infoboksów obsługuje teraz te same odnośniki co treść sekcji. Dodano obsługę nazw alternatywnych profilu demoliberalizmu. Etykiety tagów pozostają zwykłym tekstem.
+   Znacznik wewnętrzny może wskazywać id, key lub name (oraz aliases); resolver Albumu rozpoznaje wszystkie te pola. Nowe znaczniki zapisują jako cel kanoniczne id profilu, a widoczny tekst linku może mieć inną nazwę. Kontrola wykazała 3 039 odnośników w treści; wszystkie cele odpowiadają istniejącym profilom, bez samoodnośników.
+
+4. Historia profili i powrót
+   Album przechowuje identyfikatory kolejno otwieranych profili. Przycisk „Wróć do poprzedniego profilu” pokazuje się po przejściu do następnego profilu, cofa o jeden krok i pozwala powtarzać cofanie. Jest ukryty, gdy stos jest pusty; zamknięcie okna profilu czyści bieżącą historię.
+
+PLIKI ZMIENIONE I UTWORZONE W TEJ AKTUALIZACJI
+   data/political_profiles/ideologies_1.json–ideologies_4.json — cztery posortowane części zawierające razem wszystkie 120 ideologii.
+   data/political_profiles/manifest.json — wskazuje cztery części ideologii.
+   data/political_profiles/ideologies.json — zastąpiony podziałem na cztery pliki; treść ideologii zachowano.
+   data/political_profiles/figures-*.json, parties.json, users.json, ideologies_1.json–ideologies_4.json — uzupełnione znaczniki odnośników w tekstach profili; bez zmian treści merytorycznej.
+   js/shared/profiles-loader.js — łączenie części i normalizacja pojedynczego profilu do listy.
+   album/album.js — rozpoznawanie aliases, cofanie nawigacji między profilami i renderowanie linków w infoboksie.
+   album/album.css — styl przycisku nawigacji oraz poprawne ukrywanie go, gdy historia jest pusta.
+   raport.txt — dopisano tę aktualizację.
+
+SPRAWDZENIE
+   Poprawnie parsuje się 43 pliki JSON, a 26 plików JavaScript przechodzi node --check. Loader udostępnia 437 profili łącznie, w tym 120 ideologii. Sprawdzono porządek alfabetyczny, kompletność wszystkich celów linków, brak znaczników linków w etykietach tagów oraz zachowanie dotychczasowego klucza eksportu demoliberalizmu. W przeglądarce Album wyświetlił wszystkie 120 ideologii; wyszukiwanie zwróciło profil demoliberalizmu, przejście linkiem otworzyło profil Johna Stuarta Milla, a przycisk powrotu wrócił do profilu poprzedniego. Potwierdzono również, że przycisk jest ukryty przed pierwszym przejściem.
+
+============================================================
+AKTUALIZACJA RAPORTU — 07.12.2026 — TRYB ŚCISŁY WYSZUKIWARKI
+
+Funkcja
+   W pasku wyszukiwania Albumu dodano checkbox „Tryb ścisły”. Jest domyślnie wyłączony, więc dotychczasowe wyszukiwanie rozszerzone działa jak wcześniej: uwzględnia nazwę, opis, pola treści profilu i tagi. Po włączeniu trybu ścisłego zapytanie jest dopasowywane wyłącznie do pól id, key i name profilu w aktualnie wybranej kategorii. Dopasowanie zachowuje wyszukiwanie częściowe i nie korzysta z opisów, relacji, infoboksów, kontekstu ani tagów.
+   Stan trybu jest widoczny jako aktywny filtr. Usunięcie tego filtra oraz przycisk „Wyczyść filtry” wyłączają tryb ścisły.
+
+Pliki zmienione
+   album/index.html — dodany checkbox trybu ścisłego przy polu wyszukiwania.
+   album/album.js — osobna lista pól wyszukiwanych w trybie ścisłym, odświeżanie listy po zmianie trybu i obsługa aktywnego filtra oraz resetowania.
+   album/album.css — styl przełącznika i dopasowanie pola wyszukiwania dla układu mobilnego.
+   raport.txt — dopisano ten opis i wyniki kontroli.
+
+Sprawdzenie
+   W widoku „Postacie” zapytanie „rothbard” przy trybie rozszerzonym zwróciło 24 profile powiązane tekstowo z wyszukiwaniem. Po włączeniu trybu ścisłego zwróciło jeden profil: „Murray Rothbard”. Potwierdzono, że checkbox jest domyślnie wyłączony, a tryb ścisły ogranicza wynik do bezpośredniego dopasowania pól id, key lub name.
