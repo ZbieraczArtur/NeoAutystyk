@@ -191,7 +191,7 @@
   },
   {
     "type": "party",
-    "id": "party:ko",
+    "id": "party:koalicjaobywatelska",
     "key": "Koalicja Obywatelska",
     "name": "Koalicja Obywatelska",
     "description": "Koalicja Obywatelska (dawniej Platforma Obywatelska) to główna polska partia centrowa o profilu liberalno-proeuropejskim. Powstała w 2001 r. jako centroprawicowa alternatywa polityczna broniąca społecznej gospodarki rynkowej. Formację cechuje pragmatyzm, silne przywództwo Donalda Tuska oraz umiejętność łączenia nurtów od centrolewicy po konserwatyzm.",
@@ -388,7 +388,7 @@
   },
   {
     "type": "party",
-    "id": "party:nl",
+    "id": "party:nowalewica",
     "key": "Nowa Lewica",
     "name": "Nowa Lewica",
     "description": "Nowa Lewica (dawniej Sojusz Lewicy Demokratycznej) to główna polska formacja centrolewicowa o profilu socjaldemokratycznym, proeuropejskim i obyczajowo progresywnym. Wywodząca się z tradycji SdRP, rządziła Polską w latach 1993–1997 i 2001–2005. Po fuzji z Wiosną w 2021 r. łączy ochronę praw pracowniczych z postulatem państwa świeckiego, praw kobiet i dofinansowania usług publicznych.",
@@ -484,7 +484,7 @@
   },
   {
     "type": "party",
-    "id": "party:p2050",
+    "id": "party:polska2050",
     "key": "Polska 2050 Rzeczypospolitej Polskiej",
     "name": "Polska 2050 Rzeczypospolitej Polskiej",
     "description": "Polska 2050 RP to centrowe ugrupowanie wyrosłe z obywatelskiego ruchu społecznego utworzonego po wyborach prezydenckich w 2020 r. Formacja deklaruje budowę „wyrazistego centrum”, łącząc postulaty rynkowe z wrażliwością społeczną, ochroną środowiska oraz odpolitycznieniem instytucji. Jako uczestnik koalicji rządzącej zmaga się z wewnętrznymi napięciami, sporami frakcyjnymi i roszadami liderów.",
@@ -852,7 +852,7 @@
   },
   {
     "type": "party",
-    "id": "party:nn",
+    "id": "party:nowanadzieja",
     "key": "Polskie Nowa Nadzieja",
     "name": "Nowa Nadzieja",
     "description": "Nowa Nadzieja (dawniej KORWiN) to polska partia prawicowa łącząca wolnorynkowy konserwatyzm z antysocjalizmem i eurosceptycyzmem. Powstała w 2015 r. po rozłamie w KNP, stanowiąc od 2019 r. wolnościowe skrzydło Konfederacji. Pod przywództwem Sławomira Mentzena od 2022 r. przeszła rebranding, przesuwając ciężar z ideologicznego liberalizmu ku pragmatycznemu przekazowi gospodarczemu.",
@@ -1498,7 +1498,7 @@
   },
   {
     "type": "party",
-    "id": "party:rnp",
+    "id": "party:ruchnaprawypolski",
     "key": "Ruch Naprawy Polski",
     "name": "Ruch Naprawy Polski",
     "description": "Ruch Naprawy Polski (RNP) to prawicowa, pozaparlamentarna partia polityczna powstała w 2023 r. z inicjatywy środowisk narodowych, konserwatywnych i gospodarczych pod przywództwem Romualda Starosielca. Partia łączy narodowy solidaryzm z ordoliberalizmem, postulując utworzenie Powszechnego Samorządu Gospodarczego, reformę podatków, wzmocnienie rodziny oraz obronę suwerenności Polski.",
@@ -1594,7 +1594,7 @@
   },
   {
     "type": "party",
-    "id": "party:plsp",
+    "id": "party:polskaliberalna",
     "key": "PolskaLiberalnaPrzedsiebiorcyPL",
     "name": "Polska Liberalna Przedsiębiorcy PL!",
     "description": "Polska Liberalna Przedsiębiorcy PL! to polska partia polityczna, powstała na kanwie protestów przedsiębiorców w 2020 roku przeciwko obostrzeniom epidemicznym. Formacja łączy antyestabliszmentowy populizm z liberalizmem gospodarczym, postulując m.in. dobrowolny ZUS, wypłatę pensji brutto na rękę oraz rozszerzenie instrumentów demokracji bezpośredniej.",
@@ -2130,7 +2130,7 @@
   },
   {
     "type": "party",
-    "id": "party:bs",
+    "id": "party:bezpartyjnisamorządowcy",
     "key": "Bezpartyjni Samorządowcy",
     "name": "Bezpartyjni Samorządowcy",
     "description": "Bezpartyjni Samorządowcy to polska formacja polityczno-samorządowa powstała w 2014 r., działająca jako federacja stowarzyszeń oraz partia techniczna. Ugrupowanie reprezentuje ruch decentralizacyjny, stawiający na samorządność, MŚP, regionalizm i demokrację bezpośrednią.",
@@ -2222,7 +2222,7 @@
   },
   {
     "type": "party",
-    "id": "party:alt",
+    "id": "party:alternatywa",
     "key": "PartiaAlternatywa",
     "name": "Partia Alternatywa",
     "description": "Partia Alternatywa (dawniej Libertarianie) to polskie, mikroskopijne ugrupowanie pozaparlamentarne łączące [[profile:ideology:liberalizm|liberalizm]] gospodarczy z obyczajowym progresywizmem. Partia opowiada się za niskimi, prostymi podatkami, likwidacją programu 800+, prywatyzacją i wolnym rynkiem, a zarazem zdecydowanie broni praw kobiet, społeczności LGBT+ oraz laicyzacji państwa. Działa bez subwencji budżetowych.",
@@ -2302,7 +2302,7 @@
   },
   {
     "type": "party",
-    "id": "party:nowa",
+    "id": "party:nowapolska",
     "key": "NowaPolska",
     "name": "NOWA Polska",
     "description": "NOWA Polska to centroprawicowa partia polityczna utworzona przez samorządowców i parlamentarzystów. Formacja stawia na pragmatyzm, decentralizację państwa, wsparcie dla przedsiębiorczości i naprawę usług publicznych.",
@@ -2392,7 +2392,7 @@
   },
   {
     "type": "party",
-    "id": "party:uc",
+    "id": "party:uniacentrum",
     "key": "UniaCentrum",
     "name": "Unia Centrum",
     "description": "Unia Centrum to polska, centrowa partia polityczna utworzona 12 lipca 2026 r. z połączenia Stowarzyszenia Centrum Polska (wyrosłego z rozłamu w Polsce 2050) i Unii Europejskich Demokratów. Formacja deklaruje profil progospodarczy, proekologiczny oraz proeuropejski. Zasiada w parlamencie oraz wchodzi w skład koalicji rządzącej, łącząc tradycje liberalne z pragmatyczną transformacją energetyczną.",
