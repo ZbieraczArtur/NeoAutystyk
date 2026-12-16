@@ -910,9 +910,9 @@
   },
   {
     "type": "ideology",
-    "id": "ideology:nacjonalizm_ekspansjonistyczny",
-    "key": "Nacjonalizm ekspansjonistyczny",
-    "name": "Nacjonalizm ekspansjonistyczny",
+    "id": "ideology:nacjonalizm",
+    "key": "Nacjonalizm",
+    "name": "Nacjonalizm",
     "description": "Nacjonalizm ekspansjonistyczny wierzy, że siła narodu przejawia się w zdolności państwa do poszerzania swoich granic oraz zdobywania nowych terytoriów. Uważają, że narodowa chwała i prestiż są nierozerwalnie związane z agresywną polityką zagraniczną, która umożliwia realizację ambicji imperialnych oraz manifestację potęgi narodowej. Według nich, państwo narodowe powinno dążyć do ekspansji, by zdobywać nowe zasoby i podnosić swoją pozycję na arenie międzynarodowej.\n\nPopierają centralizację władzy i silną militarną strategię, która umożliwia skuteczną obronę tożsamości narodowej oraz realizację celów ekspansjonistycznych. Dążą do budowy imperiów, gdzie każdy zwycięski konflikt i zdobyte terytorium są dowodem siły narodu. Ich wizja opiera się na przekonaniu, że agresywna polityka oraz militaryzm są niezbędne do utrzymania stabilności państwa i ochrony jego interesów.\n\nNa polu kwestii społecznych nacjonalizm ekspansjonistyczny podkreśla znaczenie jedności narodowej, patriotyzmu i lojalności wobec ojczyzny. Uważają, że tożsamość narodowa musi być chroniona przed zagrożeniami zewnętrznymi poprzez restrykcyjne polityki imigracyjne i promowanie tradycyjnych wartości kulturowych. W ich przekonaniu, mobilizacja społeczeństwa na rzecz obrony narodowych interesów i agresywna ekspansja są kluczowymi elementami budowania silnego i zjednoczonego państwa.",
     "logo": "images/Ideologie/Nacjonalizm_ekspansjonistyczny.svg",
     "metadata": {
