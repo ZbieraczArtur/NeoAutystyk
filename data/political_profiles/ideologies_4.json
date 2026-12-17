@@ -1209,36 +1209,6 @@
   },
   {
     "type": "ideology",
-    "id": "ideology:sosnierzyzm",
-    "key": "Sośnierzyzm",
-    "name": "Sośnierzyzm",
-    "description": "Sośnierzyści wierzą, że rząd powinien ograniczyć swoją rolę do niezbędnego minimum zapewniającego ochronę wolności i własności prywatnej, postrzegając państwo jako zło konieczne, które dysponuje monopolem na przymus wyłącznie w celu jego ograniczania. Popierają model, w którym instytucje publiczne są zredukowane do czterech podstawowych funkcji - utrzymania wojska, policji, sądów oraz dróg - pozostawiając całą resztę aktywności ludzkiej dobrowolnym umowom i rynkowej konkurencji.\n\nOpowiadają się za rządem, który całkowicie wycofuje się z ingerencji w gospodarkę, edukację i ochronę zdrowia, dążąc do prywatyzacji tych sfer i oddania ich w ręce suwerennych konsumentów. W ten sposób państwo nie usiłuje korygować nierówności ani zarządzać ryzykiem życiowym obywateli, lecz pozwala każdemu działać na własny rachunek, wierząc, że konkurencja dostarcza usługi sprawniej i taniej niż monopol państwowy. \n\nNa polu kwestii społecznych sośnierzyści promują wartości indywidualizmu, realizmu i obiektywnego porządku moralnego. Uważają, że wolność jednostki jest tożsama z jej prawem własności, dlatego postulują całkowite odpaństwowienie relacji prywatnych, czyniąc z instytucji takich jak małżeństwo czy adopcja dobrowolne kontrakty cywilne, w które urzędnicy nie mają prawa ingerować. Ich wizja ładu społecznego zakłada mechanistyczne podejście do przyrody, w którym zwierzęta są traktowane jako obiekty bez praw, oraz narodowy realizm, wymagający ochrony terytorium przed masową imigracją z obcych kręgów kulturowych w celu zachowania trwałości wolnej wspólnoty.",
-    "logo": "images/Ideologie/Sosnierzyzm.png",
-    "metadata": {
-      "source": "data.json",
-      "generatedFromLegacy": true,
-      "migratedAt": "2026-06-24"
-    },
-    "tags": [
-      "Centrowe"
-    ],
-    "tagGroups": {
-      "Rodzina ideologiczna": [],
-      "Sposób koordynacji gospodarki": [
-        "Gospodarka rynkowa"
-      ],
-      "Model gospodarczy i organizacja rynku": [
-        "Wolny rynek"
-      ],
-      "Organizacja własności i produkcji": [],
-      "Rola państwa": [],
-      "Podmiotowość społeczna": [],
-      "Metoda przemian politycznych": []
-    },
-    "asOfDate": "27.11.2026"
-  },
-  {
-    "type": "ideology",
     "id": "ideology:stalinizm",
     "key": "Stalinizm",
     "name": "Stalinizm",
