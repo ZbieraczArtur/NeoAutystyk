@@ -1108,3 +1108,12 @@ body {
     transition: none !important;
   }
 }
+/* Transparent PNG and SVG artwork needs a surface behind white details. */
+:root[data-theme="light"] { --transparent-avatar-bg: #c6b36b; }
+:root[data-theme="dark"] { --transparent-avatar-bg: #79a8c4; }
+:root[data-theme="night"] { --transparent-avatar-bg: #555; }
+.album-grid .profile-card .profile-card-media:has(.transparent-avatar),
+.profile-hero-media:has(.transparent-avatar) {
+  background: linear-gradient(145deg, var(--transparent-avatar-bg),
+    color-mix(in srgb, var(--transparent-avatar-bg) 86%, #66717e)) !important;
+}
