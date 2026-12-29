@@ -10,19 +10,16 @@
   <script src="js/shared/profile-life.js"></script>
   <script src="js/shared/tag-catalog.js"></script>
   <script type="module" src="neolista/scripts/app.js"></script>
+  <script src="js/shared/theme.js"></script>
+  <script src="js/shared/profile-content.js"></script>
+  <link rel="stylesheet" href="js/shared/theme.css">
+  <script defer src="js/shared/site-header.js"></script>
+  <link rel="stylesheet" href="js/shared/site-header.css">
 </head>
 <body>
+  <header class="site-header" data-site-header="list"></header>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="index.html" aria-label="NeoLista — wróć do NeoAutystyka">
-        <span class="brand-mark" aria-hidden="true">N</span>
-        <span><strong>NeoLista</strong><small>twój ranking, twoje zasady</small></span>
-      </a>
-      <div class="topbar-actions">
-        <span id="data-status" class="data-status">Wczytuję bazę…</span>
-        <button id="theme-toggle" class="button button-quiet" type="button" aria-label="Przełącz motyw">☼</button>
-      </div>
-    </header>
+    <p id="data-status" class="data-status">Wczytuję bazę…</p>
 
     <main>
       <section id="setup-view" class="setup-view">
@@ -169,10 +166,10 @@
   <dialog id="export-dialog" class="modal-dialog wide-dialog">
     <form method="dialog" class="modal-content">
       <div class="modal-heading"><div><p class="eyebrow">GOTOWY OBRAZ</p><h2>Eksportuj NeoListę</h2></div><button class="icon-close" value="cancel" aria-label="Zamknij">×</button></div>
-      <div class="export-controls"><label>Format<select id="export-size" class="select-input"><option value="1920x1080">1920 × 1080 · 16:9</option><option value="1080x1080">1080 × 1080 · 1:1</option><option value="1080x1350">1080 × 1350 · 4:5</option><option value="1080x1920">1080 × 1920 · 9:16</option><option value="2560x1440">2560 × 1440 · QHD</option></select></label><label class="check-option"><input id="export-names" type="checkbox" checked> Pokaż nazwy profili</label><label class="check-option"><input id="export-date" type="checkbox" checked> Dodaj datę</label><label class="check-option"><input id="export-gaussian" type="checkbox"> Pokaż rozkład Gaussa</label></div>
+      <div class="export-controls"><label>Format<select id="export-size" class="select-input"><option value="1920x1080">1920 × 1080 · 16:9</option><option value="1080x1080">1080 × 1080 · 1:1</option><option value="1080x1350">1080 × 1350 · 4:5</option><option value="1080x1920">1080 × 1920 · 9:16</option><option value="2560x1440">2560 × 1440 · QHD</option></select></label><label>Treść<select id="export-mode" class="select-input"><option value="tiers">Tier lista</option><option value="gaussian">Rozkład Gaussa</option><option value="both">Tier lista i rozkład Gaussa</option></select></label><label class="check-option"><input id="export-names" type="checkbox" checked> Pokaż nazwy profili</label><label class="check-option"><input id="export-date" type="checkbox" checked> Dodaj datę</label></div>
       <div class="export-preview-wrap"><canvas id="export-canvas" aria-label="Podgląd obrazu PNG"></canvas></div>
       <p id="export-status" class="inline-message" role="status" aria-live="polite"></p>
-      <div class="modal-actions"><button id="copy-export" class="button button-outline" type="button">Kopiuj obraz</button><button id="download-export" class="button button-primary" type="button">Pobierz PNG</button></div>
+      <div class="modal-actions"><a id="open-export-image" class="button button-outline" target="_blank" rel="noopener noreferrer" aria-disabled="true">Otwórz obraz w nowej karcie ↗</a><button id="copy-export" class="button button-outline" type="button" disabled>Kopiuj obraz</button><button id="download-export" class="button button-primary" type="button" disabled>Pobierz PNG</button></div>
     </form>
   </dialog>
 
