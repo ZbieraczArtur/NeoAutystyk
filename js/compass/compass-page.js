@@ -19,17 +19,6 @@
         details = document.getElementById('marker-details');
     const answerNorm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
-    function applyTheme() {
-        const dark = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.body.classList.toggle('dark', dark);
-        document.getElementById('compass-theme-toggle').textContent = dark ? '☀️' : '🌙'
-    }
-    document.getElementById('compass-theme-toggle').onclick = () => {
-        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'light' : 'dark');
-        applyTheme()
-    };
-    applyTheme();
-
     function parseCode(raw) {
         const map = new Map();
         for (const line of String(raw || '').split(/\r?\n/)) {
