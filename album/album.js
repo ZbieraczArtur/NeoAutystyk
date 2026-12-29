@@ -9,13 +9,13 @@
     ideology: { intro: 'Wstęp', history: 'Geneza i rozwój historyczny', values: 'Główne założenia i postulowany porządek społeczny', currents: 'Główne nurty i spory wewnętrzne', impact: 'Wpływ na praktykę polityczną', representatives: 'Najważniejsi przedstawiciele', organizations: 'Partie i organizacje', readings: 'Najważniejsze teksty i literatura', terms: 'Glosariusz i kluczowe pojęcia' },
     figure: { intro: 'Wprowadzenie', history: 'Historia', views: 'Poglądy', publicActivity: 'Działalność publiczna', readings: 'Lektury', legacy: 'Dziedzictwo', quotes: 'Cytaty' }
   };
-  const FIELD_LABEL = { birth: 'Data urodzenia', birthdate: 'Data urodzenia', born: 'Data urodzenia', death: 'Data śmierci', deathdate: 'Data śmierci', died: 'Data śmierci', country: 'Kraj', founded: 'Data założenia', headquarters: 'Siedziba', leader: 'Lider', ideology: 'Ideologia', status: 'Status', type: 'Typ', party: 'Partia', name: 'Nazwa', website: 'Strona internetowa' };
   const $ = selector => document.querySelector(selector);
   const projectRootUrl = new URL('../', location.href);
   const root = $('#album-grid');
   const dialog = $('#profile-dialog');
   const view = $('#profile-view');
   const collator = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
+  const transparencyCache = new Map();
   const selectedTags = new Map();
   const groupLogic = new Map();
   let db = null;
@@ -32,8 +32,6 @@
   const profiles = () => db?.[TYPES[active]] || [];
   const allProfiles = () => Object.values(TYPES).flatMap(key => db?.[key] || []);
   const profileId = profile => String(profile.id || profile.key || profile.name);
-  const humanize = value => String(value || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim();
-  const fieldLabel = value => FIELD_LABEL[humanize(value).toLowerCase().replace(/\s/g, '')] || humanize(value).replace(/^./, character => character.toLocaleUpperCase('pl'));
   const profileTags = profile => [...(window.NeoTagCatalog?.profileTags(profile) || profile.tags || [])];
   const make = (tag, className, content) => {
     const element = document.createElement(tag);
@@ -55,30 +53,8 @@
       .some(value => String(value || '').trim().toLocaleLowerCase('pl') === normalized));
   }
 
-  function appendLinkedText(host, text) {
-    const expression = /\[\[(profile|article):([^|\]]+)(?:\|([^\]]+))?\]\]/g;
-    let cursor = 0;
-    for (const match of String(text).matchAll(expression)) {
-      const [token, kind, reference, label] = match;
-      const index = match.index ?? 0;
-      if (index > cursor) host.append(document.createTextNode(text.slice(cursor, index)));
-      const profile = findProfile(reference);
-      if (!profile) {
-        host.append(document.createTextNode(label || reference));
-      } else {
-        const type = ['party', 'ideology', 'figure', 'user'].includes(profile.type) ? profile.type : 'other';
-        const link = make('a', `album-content-link album-content-link--${type} album-content-link--${kind}`, label || profile.name);
-        link.href = `#${encodeURIComponent(profileId(profile))}`;
-        link.title = `Otwórz ${TYPE_SINGULAR[profile.type] || 'profil'}: ${profile.name}`;
-        link.onclick = event => {
-          event.preventDefault();
-          openProfile(profileId(profile));
-        };
-        host.append(link);
-      }
-      cursor = index + token.length;
-    }
-    if (cursor < text.length) host.append(document.createTextNode(text.slice(cursor)));
+  function appendLinkedText(host, value) {
+    window.NeoProfileContent.appendLinkedText(host, value, { data: db, onOpen: profile => openProfile(profileId(profile)) });
   }
 
   function appendProfileContent(host, value, paragraphClass = '') {
@@ -120,15 +96,42 @@
     return badge;
   }
 
+  function hasTransparency(img) {
+    const url = img.currentSrc || img.src;
+    if (transparencyCache.has(url)) return transparencyCache.get(url);
+    // Sample alpha only for formats that commonly carry a transparent background.
+    const candidate = /\.(png|svg)(?:[?#]|$)/i.test(url) || /^data:image\/(png|svg\+xml)/i.test(url);
+    let transparent = false;
+    if (candidate) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 32, 32);
+        const pixels = ctx.getImageData(0, 0, 32, 32).data;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] < 245) { transparent = true; break; }
+        }
+      } catch {
+        // Cross-origin images may display while their pixels cannot be read.
+        transparent = true;
+      }
+    }
+    transparencyCache.set(url, transparent);
+    return transparent;
+  }
+
   function image(profile, className) {
     const initial = (profile.name || '?').trim().slice(0, 1).toLocaleUpperCase('pl');
     if (!profile.logo) return make('div', `profile-placeholder ${className || ''}`, initial);
     const img = document.createElement('img');
     img.className = className || '';
-    img.src = new URL(profile.logo, projectRootUrl).href;
     img.alt = '';
     img.loading = 'lazy';
+    img.addEventListener('load', () => img.classList.toggle('transparent-avatar', hasTransparency(img)), { once: true });
     img.addEventListener('error', () => img.replaceWith(make('div', `profile-placeholder ${className || ''}`, initial)), { once: true });
+    try { img.src = new URL(profile.logo, projectRootUrl).href; }
+    catch { return make('div', `profile-placeholder ${className || ''}`, initial); }
     return img;
   }
 
@@ -140,6 +143,25 @@
       if (match) return Number(match[1]);
     }
     return null;
+  }
+
+  // Accept the date formats used in the data, rejecting impossible calendar dates.
+  function updatedValue(value) {
+    const raw = String(value ?? '').trim();
+    let year, month, day;
+    let match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/);
+    if (match) [, year, month, day] = match;
+    else {
+      match = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
+      if (!match) return null;
+      [, day, month, year] = match;
+      if (year.length === 2) year = Number(year) + (Number(year) < 70 ? 2000 : 1900);
+    }
+    year = Number(year); month = Number(month); day = Number(day);
+    if (year < 1000 || year > 9999) return null;
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+      ? date.getTime() : null;
   }
 
   function dateDescription(profile) {
@@ -207,7 +229,6 @@
     if ($('#album-search').value.trim()) entries.push(['search', `Szukaj: ${$('#album-search').value.trim()}`]);
     if ($('#album-strict-search').checked) entries.push(['strict', 'Tryb ścisły']);
     if ($('#album-year').value.trim()) entries.push(['year', `Rok: ${$('#album-year').value.trim()}`]);
-    if ($('#album-with-image').checked) entries.push(['image', 'Tylko ze zdjęciem']);
     if ($('#album-favorites-only').checked) entries.push(['favorites', 'Tylko zapisane']);
     selectedTags.forEach((tags, group) => tags.forEach(tag => entries.push([`tag:${group}:${tag}`, tag])));
     if (selectedTagCount() && tagLogic !== 'or') {
@@ -223,7 +244,6 @@
         if (key === 'search') $('#album-search').value = '';
         else if (key === 'strict') $('#album-strict-search').checked = false;
         else if (key === 'year') { $('#album-year').value = ''; updateYearStatus(); }
-        else if (key === 'image') $('#album-with-image').checked = false;
         else if (key === 'favorites') $('#album-favorites-only').checked = false;
         else if (key === 'logic') { tagLogic = 'or'; updateLogicControls(); }
         else if (key.startsWith('group:')) { groupLogic.set(key.slice(6), 'or'); renderTags(); }
@@ -299,7 +319,6 @@
     const query = $('#album-search').value.trim().toLocaleLowerCase('pl');
     const year = $('#album-year').value.trim();
     const validYear = !year || Boolean(window.NeoTagCatalog?.parseYearQuery(year));
-    const imageOnly = $('#album-with-image').checked;
     const favoritesOnly = $('#album-favorites-only').checked;
     const strictSearch = $('#album-strict-search').checked;
     const sort = $('#album-sort').value;
@@ -309,10 +328,16 @@
         ? [profile.id, profile.key, profile.name]
         : [profile.name, profile.description, ...fields.map(field => profileText(profile[field])), ...profileTags(profile)];
       const haystack = searchFields.filter(value => value !== null && value !== undefined).join(' ').toLocaleLowerCase('pl');
-      return validYear && (!query || haystack.includes(query)) && (!imageOnly || profile.logo) && (!favoritesOnly || favorites.has(profileId(profile))) && (!year || window.NeoTagCatalog.matchesYear(profile, year)) && matchesSelectedTags(profile);
+      return validYear && (!query || haystack.includes(query)) && (!favoritesOnly || favorites.has(profileId(profile))) && (!year || window.NeoTagCatalog.matchesYear(profile, year)) && matchesSelectedTags(profile);
     });
     result.sort((a, b) => {
       if (sort === 'name') return collator.compare(a.name, b.name);
+      if (sort === 'updated-desc') {
+        const first = updatedValue(a.asOfDate), second = updatedValue(b.asOfDate);
+        if (first === null) return second === null ? 0 : 1;
+        if (second === null) return -1;
+        return second - first; // Stable Array.sort preserves input order for ties.
+      }
       const first = dateValue(a); const second = dateValue(b);
       if (first === null && second === null) return collator.compare(a.name, b.name);
       if (first === null) return 1;
@@ -339,12 +364,14 @@
     const list = filtered();
     const sort = $('#album-sort').value;
     $('#album-count').textContent = `${list.length} ${list.length === 1 ? 'profil' : 'profili'} · ${TYPE_LABEL[active].toLocaleLowerCase('pl')}`;
-    $('#album-order-note').textContent = sort === 'date-asc' ? 'Od najstarszej dostępnej daty' : sort === 'date-desc' ? 'Od najnowszej dostępnej daty' : '';
+    $('#album-order-note').textContent = sort === 'date-asc' ? 'Od najstarszej dostępnej daty' : sort === 'date-desc' ? 'Od najnowszej dostępnej daty' : sort === 'updated-desc' ? 'Od ostatniej aktualizacji · brak dat na końcu' : '';
     renderActiveFilters();
+    window.NeoImagePalette.reset();
     root.replaceChildren();
     if (!list.length) { root.append(make('p', 'album-empty', 'Nie znaleziono profili. Zmień wyszukiwanie lub filtry.')); return; }
     list.forEach(profile => {
       const card = make('article', 'profile-card');
+      card.dataset.type = profile.type || active;
       const open = document.createElement('button');
       open.type = 'button'; open.className = 'profile-card-main';
       open.setAttribute('aria-label', `Otwórz profil: ${profile.name}`);
@@ -363,6 +390,9 @@
       const cardDate = dateBadge(profile, 'profile-as-of-badge--card');
       if (cardDate) card.append(cardDate);
       card.append(favorite); root.append(card);
+      if (profile.logo) {
+        try { window.NeoImagePalette.observe(card, new URL(profile.logo, projectRootUrl).href); } catch { /* Invalid image URL. */ }
+      }
     });
   }
 
@@ -405,18 +435,10 @@
       main.append(block); sectionCount += 1;
     });
     if (!sectionCount) main.append(make('p', 'album-empty', 'Ten profil nie ma jeszcze rozwiniętych sekcji.'));
-    const aside = make('aside', 'profile-infobox');
-    const info = profile.infobox && typeof profile.infobox === 'object' ? Object.entries(profile.infobox).filter(([, value]) => value !== null && value !== undefined && String(value).trim()) : [];
-    if (info.length) {
-      aside.append(make('h2', 'infobox-title', 'Najważniejsze informacje'));
-      const dl = document.createElement('dl');
-      info.forEach(([field, value]) => {
-        const definition = make('dd');
-        appendLinkedText(definition, profileText(value));
-        dl.append(make('dt', '', fieldLabel(field)), definition);
-      });
-      aside.append(dl);
-    } else aside.append(make('p', 'album-hint', 'Brak dodatkowych informacji.'));
+    const aside = window.NeoProfileContent.infobox(profile, {
+      data: db, onOpen: target => openProfile(profileId(target))
+    });
+    aside.classList.add('profile-infobox');
     const layout = make('div', 'profile-layout'); layout.append(main, aside);
     view.append(hero, layout);
     savedScrollY = window.scrollY;
@@ -436,13 +458,12 @@
 
   document.querySelectorAll('[data-type]').forEach(button => { button.onclick = () => setType(button.dataset.type); });
   $('#album-sort').addEventListener('change', renderGrid);
-  $('#album-with-image').addEventListener('change', renderGrid);
   $('#album-favorites-only').addEventListener('change', renderGrid);
   $('#clear-tags').onclick = () => { selectedTags.clear(); groupLogic.clear(); tagLogic = 'or'; minimumTags = 1; renderTags(); renderGrid(); };
   $('#album-reset').onclick = () => {
     $('#album-search').value = ''; $('#album-year').value = ''; $('#album-sort').value = 'name';
     $('#album-strict-search').checked = false;
-    $('#album-with-image').checked = false; $('#album-favorites-only').checked = false;
+    $('#album-favorites-only').checked = false;
     selectedTags.clear(); groupLogic.clear(); tagLogic = 'or'; minimumTags = 1; updateYearStatus(); renderTags(); renderGrid(); $('#album-search').focus();
   };
   $('#album-random').onclick = () => { const list = filtered(); if (list.length) openProfile(profileId(list[Math.floor(Math.random() * list.length)])); };
@@ -474,7 +495,8 @@
 
   window.loadPoliticalProfiles({ includeExportCodes: false }).then(data => {
     db = data;
-    const hash = decodeURIComponent(location.hash.slice(1));
+    let hash = '';
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid URL fragment. */ }
     const profile = findProfile(hash);
     if (profile) { active = profile.type; setType(active); openProfile(profileId(profile)); } else setType(active);
   }).catch(error => { console.error('Błąd ładowania bazy profili:', error); root.textContent = 'Nie udało się wczytać bazy profili. Sprawdź, czy pliki w data/political_profiles są dostępne.'; });
