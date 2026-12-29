@@ -15,21 +15,23 @@
     if (!button.hidden) button.textContent = `↗ Kontynuuj ostatni test · ${saved.answers.length} odpowiedzi`;
   }
   function createProgress() {
-    const top = document.querySelector('.header-top');
+    const top = document.querySelector('[data-quiz-header-tools]');
     if (!top || document.getElementById('test-progress-pill')) return;
     const pill = document.createElement('button');
     pill.id = 'test-progress-pill'; pill.type = 'button'; pill.className = 'test-progress-pill';
     pill.title = 'Przejdź do przeglądu odpowiedzi';
     pill.addEventListener('click', () => document.querySelector('.question-review')?.scrollIntoView({ behavior:'smooth', block:'center' }));
-    top.querySelector('.header-controls')?.before(pill);
+    top.querySelector('[data-quiz-header-controls]')?.before(pill);
     refreshProgress();
   }
   function refreshProgress() {
     const pill = document.getElementById('test-progress-pill');
-    if (!pill || !window.config?.questions) return;
-    const active = document.querySelectorAll('.question-card:not(.developer-inactive-question)').length;
-    const answered = new Set((window.NeoDataParts?.getUserAnswers?.() || []).filter(row => !row.noteOnly && (row.answerData || row.neither)).map(row => Number(row.questionId))).size;
-    pill.textContent = `Postęp ${Math.min(answered, active)}/${active || '—'}`;
+    if (!pill) return;
+    const active = window.__selectedTestQuestionIds?.length ||
+      document.querySelectorAll('.question-card:not(.developer-inactive-question)').length;
+    const answered = new Set((window.NeoDataParts?.getUserAnswers?.() || []).filter(row => !row.noteOnly && !row.isAutoNeither && (row.answerData || row.neither)).map(row => Number(row.questionId))).size;
+    const label = `Postęp ${Math.min(answered, active)}/${active || '—'}`;
+    if (pill.textContent !== label) pill.textContent = label;
     pill.setAttribute('aria-label', `Postęp testu: ${Math.min(answered, active)} z ${active || 0} pytań`);
   }
   function renderResultSummary() {
@@ -66,7 +68,6 @@
       if (button) { event.preventDefault(); button.click(); }
     }
   });
-  document.getElementById('hub-theme-toggle')?.addEventListener('click', () => document.getElementById('floating-theme-toggle')?.click());
   document.getElementById('continue-test')?.addEventListener('click', async () => {
     const saved = safeRead();
     if (!saved?.answers?.length || !window.NeoTestModes?.beginTest) return;
