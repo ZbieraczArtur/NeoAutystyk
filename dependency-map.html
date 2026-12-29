@@ -6,13 +6,16 @@
     <title>Mapa zależności pytań</title>
     <link rel="stylesheet" href="styles/app/style.css">
     <link rel="stylesheet" href="styles/tools/dependency-map.css">
-  </head>
+    <script src="js/shared/theme.js"></script>
+    <link rel="stylesheet" href="js/shared/theme.css">
+    <script defer src="js/shared/site-header.js"></script>
+  <link rel="stylesheet" href="js/shared/site-header.css">
+</head>
   <body class="dependency-body">
-    <header><a href="index.html">← NeoAutystyk</a>
-      <h1>Mapa zależności pytań</h1><button id="map-theme" class="theme-toggle">🌙</button>
-    </header>
+  <header class="site-header" data-site-header="map"></header>
+
     <main>
-      <aside><label>Znajdź pytanie <input id="map-search" type="search" placeholder="ID lub fragment tezy"></label>
+      <aside><h1>Mapa zależności pytań</h1><label>Znajdź pytanie <input id="map-search" type="search" placeholder="ID lub fragment tezy"></label>
         <div id="map-results"></div>
         <p>Przeciągaj przestrzeń, użyj kółka myszy do przybliżania. Kliknij węzeł, aby skupić widok i zobaczyć zależności.</p>
         <section id="map-details"><strong>Wybierz pytanie</strong>
