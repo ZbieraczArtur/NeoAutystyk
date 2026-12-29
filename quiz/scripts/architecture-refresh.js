@@ -5,22 +5,6 @@
         party: new Set(),
         figure: new Set()
     };
-    const dark = () => localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme:dark)').matches);
-
-    function theme() {
-        document.documentElement.classList.toggle('dark', dark());
-        document.body.classList.toggle('dark', dark());
-        document.querySelectorAll('#theme-toggle,#floating-theme-toggle,#hub-theme-toggle').forEach(b => b.textContent = dark() ? '☀️' : '🌙');
-    }
-
-    function bindTheme() {
-        theme();
-        document.querySelectorAll('#floating-theme-toggle,#hub-theme-toggle').forEach(btn => btn.addEventListener('click', () => {
-            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'light' : 'dark');
-            theme();
-        }));
-    }
-
     function tagsFor(items) {
         return [...new Set((items || []).flatMap(x => x.tags || []))].sort((a, b) => String(a).localeCompare(String(b), 'pl'));
     }
@@ -179,7 +163,6 @@
     }
     window.addEventListener('neoAutystykConfigReady', start);
     document.addEventListener('DOMContentLoaded', () => {
-        bindTheme();
         developerLink();
         if (window.config || typeof config !== 'undefined') start();
     });
