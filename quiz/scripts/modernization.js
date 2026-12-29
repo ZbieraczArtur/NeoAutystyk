@@ -197,7 +197,9 @@
       document.getElementById('comparison-panel')?.remove();
       if (resultsDiv?.style.display !== 'none') computeAndDisplayResults();
     });
-    document.body.appendChild(bear);
+    const host = document.querySelector('[data-site-header="quiz"] .site-header-controls');
+    if (host) host.insertBefore(bear, host.lastElementChild);
+    else document.body.appendChild(bear);
   }
 
   function profileAnswerNames(questionId, answerLabel) {
@@ -613,7 +615,8 @@
     const lead = document.createElement('p'); lead.className = 'profile-popup-lead'; lead.textContent = 'Profil referencyjny w NeoAutystyk';
     hero.append(type, title, lead); main.appendChild(hero);
     const about = document.createElement('h3'); about.className = 'profile-popup-section-title'; about.textContent = 'O profilu'; main.appendChild(about);
-    String(profile.description || 'Brak opisu.').split(/\n\s*\n/).filter(Boolean).forEach(text => { const p = document.createElement('p'); p.className = 'profile-popup-description'; p.textContent = text; main.appendChild(p); });
+    const linkedOptions = { data: politicalProfiles, onOpen: showModernProfilePopup };
+    String(profile.description || 'Brak opisu.').split(/\n\s*\n/).filter(Boolean).forEach(text => { const p = document.createElement('p'); p.className = 'profile-popup-description'; window.NeoProfileContent.appendLinkedText(p, text, linkedOptions); main.appendChild(p); });
     const aside = document.createElement('aside'); aside.className = 'profile-popup-infobox';
     const visual = document.createElement('div'); visual.className = 'profile-popup-visual';
     if (profile.logo) {
@@ -629,7 +632,7 @@
     else { const monogram = document.createElement('span'); monogram.className = 'profile-popup-monogram'; monogram.textContent = String(profile.name || '?').trim().slice(0, 1).toUpperCase(); visual.appendChild(monogram); }
     aside.appendChild(visual);
     const rows = infoboxRows(profile);
-    if (rows.length) { const list = document.createElement('dl'); rows.forEach(row => { const dt = document.createElement('dt'); dt.textContent = row.label; const dd = document.createElement('dd'); dd.textContent = row.value; list.append(dt, dd); }); aside.appendChild(list); }
+    if (rows.length) { const list = document.createElement('dl'); rows.forEach(row => { const dt = document.createElement('dt'); dt.textContent = row.label; const dd = document.createElement('dd'); window.NeoProfileContent.appendLinkedText(dd, row.value, linkedOptions); list.append(dt, dd); }); aside.appendChild(list); }
     const tags = visibleProfileTags(profile);
     if (tags.length) { const tagBox = document.createElement('div'); tagBox.className = 'popup-profile-tags'; const label = document.createElement('strong'); label.textContent = 'Tagi'; tagBox.appendChild(label); tags.forEach(tag => { const chip = document.createElement('span'); chip.className = 'profile-tag'; chip.textContent = tag; tagBox.appendChild(chip); }); aside.appendChild(tagBox); }
     const albumLink = document.createElement('a'); albumLink.className = 'profile-popup-album-link'; albumLink.href = `album/index.html#${encodeURIComponent(profile.id || profile.key || profile.name)}`; albumLink.target = '_blank'; albumLink.rel = 'noopener noreferrer'; albumLink.textContent = 'Przejdź do pełnego profilu ↗'; main.appendChild(albumLink);
