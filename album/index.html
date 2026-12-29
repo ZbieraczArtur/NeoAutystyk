@@ -7,12 +7,16 @@
   <title>Album profili — NeoAutystyk</title>
   <link rel="icon" href="../images/ALogo.svg">
   <link rel="stylesheet" href="album.css">
+  <script src="../js/shared/theme.js"></script>
+  <script src="../js/shared/profile-content.js"></script>
+  <script src="../js/shared/image-palette.js"></script>
+  <link rel="stylesheet" href="../js/shared/theme.css">
+  <script defer src="../js/shared/site-header.js"></script>
+  <link rel="stylesheet" href="../js/shared/site-header.css">
 </head>
 <body>
-  <header class="album-header">
-    <a href="../index.html" class="brand"><img src="../images/ALogo.svg" alt="">NeoAutystyk</a>
-    <a class="back-link" href="../index.html">← Wróć do testu</a>
-  </header>
+  <header class="site-header" data-site-header="album"></header>
+
 
   <main class="album-shell">
     <section class="album-intro" aria-labelledby="album-title">
@@ -46,8 +50,9 @@
           <option value="name">Nazwa: A–Z</option>
           <option value="date-asc">Data: od najstarszych</option>
           <option value="date-desc">Data: od najnowszych</option>
+          <option value="updated-desc">Ostatnio aktualizowane</option>
         </select>
-        <p class="filter-note">Daty są odczytywane z danych profilu, np. z dat urodzenia postaci.</p>
+        <p class="filter-note">Aktualność według daty stanu danych profilu. Brakujące daty są na końcu.</p>
       </div>
 
       <div class="filter-group">
@@ -57,7 +62,6 @@
       </div>
 
       <div class="filter-group filter-checks">
-        <label class="checkbox"><input id="album-with-image" type="checkbox"> <span>Tylko ze zdjęciem</span></label>
         <label class="checkbox"><input id="album-favorites-only" type="checkbox"> <span>Tylko zapisane profile</span></label>
       </div>
 
