@@ -3,7 +3,7 @@ import { calculateCapacities, canPlaceInTier, gaussianWeights } from './gaussian
 import { CATEGORY_LABELS, cleanText, createFilter, createFilterGroup, availableTagFacets, matchesFilter, profileSearchText, profileTags } from './logic.js';
 import { calculateStatistics } from './statistics.js';
 import { makeInitialState, makeTier, normalizeState, readCurrent, readSaved, writeCurrent, writeSaved } from './storage.js';
-import { canvasBlob, renderExport } from './exporter.js';
+import { canvasBlob, renderExport, resolveProfileImage } from './exporter.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -11,6 +11,7 @@ const profilesById = new Map();
 const profileSearchCache = new WeakMap();
 const polishCollator = new Intl.Collator('pl', { sensitivity: 'base' });
 let profiles = [];
+let profileContentData = null;
 let state = null;
 let setupFilter = createFilter();
 let activeSetupFacet = '';
@@ -19,6 +20,8 @@ let selectedProfileId = null;
 let pendingTierDeleteId = null;
 let toastTimer = 0;
 let exportRevision = 0;
+let exportReady = null;
+let exportImageUrl = null;
 let suppressCardClickUntil = 0;
 let dragAutoScrollFrame = 0;
 let drag = null;
@@ -51,10 +54,11 @@ function showToast(message, error = false) {
 function initials(name) { return String(name || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toLocaleUpperCase('pl'); }
 
 function makeAvatar(profile, className = 'profile-avatar') {
-  if (profile.logo) {
+  const source = resolveProfileImage(profile.logo);
+  if (source) {
     const image = document.createElement('img');
     image.className = className;
-    image.src = profile.logo.replace(/^\.\//, '');
+    image.src = source;
     image.alt = '';
     image.loading = 'lazy';
     image.draggable = false;
@@ -643,15 +647,10 @@ function openProfileDetails(profile) {
   const type = document.createElement('span'); type.className = 'profile-detail-type'; type.textContent = CATEGORY_LABELS[profile.type] || 'Profil';
   const name = document.createElement('h2'); name.textContent = profile.name;
   title.append(type, name); head.append(title); root.append(head);
-  if (profile.description) { const description = document.createElement('p'); description.className = 'profile-detail-description'; description.textContent = profile.description; root.append(description); }
+  if (profile.description) { const description = document.createElement('p'); description.className = 'profile-detail-description'; window.NeoProfileContent.appendLinkedText(description, profile.description, { data: profileContentData }); root.append(description); }
   const tags = profileTags(profile);
   if (tags.length) { const tagWrap = document.createElement('div'); tagWrap.className = 'detail-tags'; tags.slice(0, 60).forEach(tag => { const chip = document.createElement('span'); chip.textContent = tag; tagWrap.append(chip); }); root.append(tagWrap); }
-  const metaPairs = [];
-  for (const key of ['country', 'founded', 'asOfDate']) if (profile[key]) metaPairs.push([key === 'country' ? 'Kraj' : key === 'founded' ? 'Założenie' : 'Stan danych', profile[key]]);
-  if (profile.infobox && typeof profile.infobox === 'object') {
-    for (const [key, value] of Object.entries(profile.infobox).slice(0, 8)) if (typeof value === 'string' && value.trim() && !metaPairs.some(row => row[1] === value)) metaPairs.push([key, value]);
-  }
-  if (metaPairs.length) { const meta = document.createElement('div'); meta.className = 'profile-meta'; metaPairs.slice(0, 8).forEach(([key, value]) => { const item = document.createElement('div'); const label = document.createElement('small'); label.textContent = key; const text = document.createElement('span'); text.textContent = String(value); item.append(label, text); meta.append(item); }); root.append(meta); }
+  root.append(window.NeoProfileContent.infobox(profile, { data: profileContentData }));
   $('#details-dialog').showModal();
 }
 
@@ -983,17 +982,43 @@ function downloadFile(blob, filename) {
 
 async function refreshExportPreview() {
   const revision = ++exportRevision;
-  const gaussianOption = $('#export-gaussian');
-  gaussianOption.disabled = state.mode !== 'gaussian';
-  if (gaussianOption.disabled) gaussianOption.checked = false;
+  const mode = $('#export-mode');
+  for (const option of mode.options) option.disabled = option.value !== 'tiers' && state.mode !== 'gaussian';
+  if (state.mode !== 'gaussian') mode.value = 'tiers';
   const [width, height] = $('#export-size').value.split('x').map(Number);
   const canvas = $('#export-canvas');
+  const open = $('#open-export-image');
+  exportReady = null;
+  $('#download-export').disabled = $('#copy-export').disabled = true;
+  open.removeAttribute('href');
+  open.setAttribute('aria-disabled', 'true');
+  canvas.setAttribute('aria-busy', 'true');
   $('#export-status').textContent = 'Przygotowuję podgląd…';
   try {
-    const summary = await renderExport(canvas, state, profilesById, { width, height, names: $('#export-names').checked, date: $('#export-date').checked, showGaussian: gaussianOption.checked });
-    if (revision === exportRevision) $('#export-status').textContent = `Podgląd ${summary.width} × ${summary.height} · ${summary.profileCount} profili${summary.gaussianIncluded ? ' · wykres Gaussa' : ''}.`;
+    const staging = document.createElement('canvas');
+    const snapshot = clone(state);
+    const summary = await renderExport(staging, snapshot, profilesById, {
+      width, height, mode: mode.value, names: $('#export-names').checked, date: $('#export-date').checked
+    });
+    const blob = await canvasBlob(staging);
+    if (revision !== exportRevision) return;
+    canvas.width = width; canvas.height = height;
+    canvas.getContext('2d').drawImage(staging, 0, 0);
+    exportReady = blob;
+    if (exportImageUrl) {
+      const oldUrl = exportImageUrl;
+      setTimeout(() => URL.revokeObjectURL(oldUrl), 120000);
+    }
+    exportImageUrl = URL.createObjectURL(blob);
+    open.href = exportImageUrl;
+    open.setAttribute('aria-disabled', 'false');
+    $('#download-export').disabled = $('#copy-export').disabled = false;
+    const missing = summary.missingImages ? ` · brak dostępu do ${summary.missingImages} obrazów, pokazano inicjały` : '';
+    $('#export-status').textContent = `Podgląd ${width} × ${height} · ${summary.profileCount} profili${missing}.`;
   } catch (error) {
     if (revision === exportRevision) $('#export-status').textContent = error.message || 'Nie udało się przygotować podglądu.';
+  } finally {
+    if (revision === exportRevision) canvas.removeAttribute('aria-busy');
   }
 }
 
@@ -1005,11 +1030,10 @@ function exportJsonCopy() {
 }
 
 function downloadPng() {
-  canvasBlob($('#export-canvas')).then(blob => {
-    const slug = (state.title || 'neolista').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-|-$/g, '') || 'neolista';
-    downloadFile(blob, `${slug}.png`);
-    $('#export-status').textContent = 'Plik PNG został pobrany.';
-  }).catch(error => { $('#export-status').textContent = error.message; });
+  if (!exportReady) return;
+  const slug = (state.title || 'neolista').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-|-$/g, '') || 'neolista';
+  downloadFile(exportReady, `${slug}.png`);
+  $('#export-status').textContent = 'Rozpoczęto pobieranie pliku PNG.';
 }
 
 async function copyPng() {
@@ -1018,8 +1042,8 @@ async function copyPng() {
     return;
   }
   try {
-    const blob = await canvasBlob($('#export-canvas'));
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    if (!exportReady) return;
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': exportReady })]);
     $('#export-status').textContent = 'Obraz skopiowano do schowka.';
   } catch {
     $('#export-status').textContent = 'Nie udało się skopiować obrazu. Sprawdź uprawnienia schowka albo pobierz PNG.';
@@ -1039,11 +1063,6 @@ function sanitizeImportedState(raw) {
 }
 
 function bindEvents() {
-  $('#theme-toggle').addEventListener('click', () => {
-    document.documentElement.classList.toggle('light');
-    localStorage.setItem('neolista.theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
-    $('#theme-toggle').textContent = document.documentElement.classList.contains('light') ? '☾' : '☼';
-  });
   $('#setup-view .category-grid').addEventListener('change', handleSetupCategoriesChange);
   $('#setup-year').addEventListener('input', syncSetupFilterFromControls);
   $('#setup-facet-back').addEventListener('click', () => { activeSetupFacet = ''; renderSetupExplorer(); });
@@ -1145,11 +1164,11 @@ function bindEvents() {
   $('#settings-dialog').addEventListener('close', () => { renderAll(); });
   $('#delete-tier-dialog').addEventListener('close', () => { pendingTierDeleteId = null; });
   $('#open-export').addEventListener('click', () => {
-    $('#export-gaussian').checked = state.mode === 'gaussian';
-    $('#export-gaussian').disabled = state.mode !== 'gaussian';
+    $('#export-mode').value = state.mode === 'gaussian' ? 'both' : 'tiers';
     $('#export-dialog').showModal(); refreshExportPreview();
   });
-  ['export-size', 'export-names', 'export-date', 'export-gaussian'].forEach(id => $(`#${id}`).addEventListener('change', refreshExportPreview));
+  $('#export-dialog').addEventListener('close', () => { exportRevision++; exportReady = null; });
+  ['export-size', 'export-names', 'export-date', 'export-mode'].forEach(id => $(`#${id}`).addEventListener('change', refreshExportPreview));
   $('#download-export').addEventListener('click', downloadPng);
   $('#copy-export').addEventListener('click', copyPng);
   $('#open-save').addEventListener('click', () => { populateSavedList(); $('#save-status').textContent = ''; $('#save-dialog').showModal(); });
@@ -1187,12 +1206,13 @@ function bindEvents() {
 }
 
 async function boot() {
-  const storedTheme = localStorage.getItem('neolista.theme');
-  if (storedTheme === 'light') document.documentElement.classList.add('light');
-  $('#theme-toggle').textContent = storedTheme === 'light' ? '☾' : '☼';
   try {
     const loaded = await loadProfiles();
     profiles = loaded.profiles;
+    profileContentData = Object.fromEntries(['party', 'ideology', 'figure', 'user'].map(type => [
+      { party: 'parties', ideology: 'ideologies', figure: 'figures', user: 'users' }[type],
+      profiles.filter(profile => profile.type === type)
+    ]));
     profiles.forEach(profile => profilesById.set(profile.id, profile));
     $('#data-status').textContent = `${profiles.length} profili w bazie`;
     state = readCurrent();
