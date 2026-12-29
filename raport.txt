@@ -132,3 +132,209 @@ Pliki zmienione
 
 Sprawdzenie
    W widoku „Postacie” zapytanie „rothbard” przy trybie rozszerzonym zwróciło 24 profile powiązane tekstowo z wyszukiwaniem. Po włączeniu trybu ścisłego zwróciło jeden profil: „Murray Rothbard”. Potwierdzono, że checkbox jest domyślnie wyłączony, a tryb ścisły ogranicza wynik do bezpośredniego dopasowania pól id, key lub name.
+
+
+
+============================================================
+AKTUALIZACJA RAPORTU — 29.12.2026 #1
+
+
+   Wyniki audytu i zmian
+- Motywy — wspólne tryby Jasny, Ciemny i Nocny, jeden klucz theme, migracja ustawień NeoListy.
+- Quiz — jeden przełącznik, ujednolicone karty rankingowe, klikalne odnośniki w pop-upach.
+- Album — usunięty filtr zdjęć, sortowanie według asOfDate, gradienty pobierane z obrazów.
+- NeoLista / Tier lista — wspólny wygląd i infoboksy Albumu. Mechanika rankingów pozostała bez zmian.
+Lista plików
+Ścieżka	Zmiana
+js/shared/theme.js	Nowy wspólny system motywów
+js/shared/theme.css	Kolory, kontrast i wygląd przełącznika
+js/shared/profile-content.js	Wspólny parser i infoboksy
+js/shared/image-palette.js	Pobieranie i zapamiętywanie kolorów
+index.html	Jeden przełącznik quizu
+album/index.html	Filtry, sortowanie i motyw
+album/album.html	Ujednolicenie starszego wejścia
+album/album.js	Daty, linki, gradienty i infoboksy
+neolista.html	Podłączenie wspólnych zasobów
+neolista/scripts/app.js	Wspólny infoboks i usunięcie starej obsługi motywu
+comparison.html	Przełącznik porównywarki
+js/comparison/comparison-page.js	Usunięcie osobnej obsługi motywu
+compass.html	Przełącznik kompasu
+js/compass/compass-page.js	Usunięcie osobnej obsługi motywu
+dependency-map.html	Przełącznik mapy zależności
+js/tools/dependency-map.js	Usunięcie osobnej obsługi motywu
+quiz/scripts/script.js	Linki i usunięcie starego przełącznika
+quiz/scripts/app-features.js	Usunięcie obsługi duplikatu
+quiz/scripts/architecture-refresh.js	Usunięcie dodatkowego systemu motywów
+quiz/scripts/product-ux.js	Usunięcie przekazywania kliknięć
+quiz/scripts/modernization.js	Linki w pop-upach profili
+quiz/scripts/results-dashboard.js	Karty rankingowe i rozwijanie
+Łącznie — 4 pliki dodane, 18 zmodyfikowanych. Usunięto również identyczny duplikat SVG różniący się wielkością liter, który utrudniał wypakowanie w Windows.
+Weryfikacja
+- ✅ Archiwum poprawnie się wypakowuje.
+- ✅ Wszystkie pliki JavaScript przechodzą kontrolę składni.
+- ✅ Motywy i migracja ustawień działają.
+- ✅ Sortowanie obsługuje błędne daty i remisy.
+- ✅ Linki otwierają profile.
+- ✅ Infoboksy NeoListy działają.
+- ✅ Album sprawdzono również w wąskim widoku.
+- ✅ Testy przeglądarkowe nie wykazały wyjątków JavaScript.
+Ograniczenia — przy blokadzie CORS gradient korzysta z domyślnych kolorów motywu. Pełnego quizu nie wypełniano ręcznie ani nie sprawdzano wszystkich historycznych zapisów użytkowników.
+
+
+============================================================
+AKTUALIZACJA RAPORTU — 29.12.2026 #2
+Zmiany:
+- Wspólny ciemny pasek na wszystkich siedmiu stronach, z logo, nazwą widoku i przełącznikiem motywu.
+- Skróty między Testem, Albumem i NeoListą bez zbędnych duplikatów.
+- Responsywny układ paska na telefonach i tabletach.
+- Głębszy granatowo-indigo gradient motywu Ciemnego z zachowaniem akcentu #0182BA.
+- Zachowanie rozpoczętego quizu dzięki otwieraniu Albumu i NeoListy w nowych kartach.
+Lista plików
+Gwiazdka oznacza zmianę w najnowszej aktualizacji. Pozostałe zmiany pochodzą z poprzedniej aktualizacji.
+Plik	Zmiana
+album/album.html ★	Wspólny pasek
+album/album.js	Sortowanie, linki, gradienty
+album/index.html ★	Pasek i nawigacja
+comparison.html ★	Pasek porównywarki
+compass.html ★	Pasek kompasu
+dependency-map.html ★	Pasek mapy
+index.html ★	Pasek quizu
+js/comparison/comparison-page.js	Wspólny motyw
+js/compass/compass-page.js	Wspólny motyw
+js/shared/image-palette.js	Dodano pobieranie kolorów
+js/shared/profile-content.js	Dodano wspólne linki i infoboks
+js/shared/site-header.css ★	Dodano wygląd paska
+js/shared/site-header.js ★	Dodano nawigację
+js/shared/theme.css ★	Kolory motywów
+js/shared/theme.js ★	Wspólne motywy i zapis
+js/tools/dependency-map.js	Wspólny motyw
+neolista.html ★	Pasek NeoListy
+neolista/scripts/app.js	Infoboks Albumu
+quiz/scripts/app-features.js	Usunięcie obsługi duplikatu
+quiz/scripts/architecture-refresh.js	Wspólny motyw
+quiz/scripts/modernization.js ★	Okna profili i narzędzia paska
+quiz/scripts/product-ux.js ★	Postęp quizu w pasku
+quiz/scripts/results-dashboard.js	Układ rankingu
+quiz/scripts/script.js	Linki i przełącznik
+
+============================================================
+AKTUALIZACJA RAPORTU — 29.12.2026 #3
+
+# Raport zmian NeoAutystyk
+
+## Audyt
+
+Projekt jest statyczną aplikacją HTML, CSS i JavaScript. Quiz korzysta z kilku warstw skryptów renderujących pytania i wyniki. Album oraz NeoLista pobierają profile ze wspólnego modułu. NeoLista ma osobne moduły obliczeń, filtrów i zapisu. Projekt zawiera również porównywarkę, kompas i mapę zależności.
+
+Przed pierwszą zmianą motywy działały niezależnie w kilku miejscach. Album miał parser znaczników profili i artykułów, a część okien quizu wyświetlała je jako tekst. W aktualnej wersji wejściowej strony miały różne nagłówki, a narzędzia quizu zajmowały osobne miejsce. Zmiany nawigacji nie obejmują obliczania wyników, filtrowania profili ani zapisu rankingów.
+
+## Najnowsza aktualizacja eksportu i wyglądu
+
+- Naprawiono ścieżkę zdjęć w eksporcie NeoListy. Obrazy są pobierane z katalogu aplikacji, ładowane i dekodowane przed rysowaniem. Podgląd, pobieranie, kopiowanie i otwieranie korzystają z tego samego gotowego PNG.
+- W oknie eksportu można wybrać tier listę, rozkład Gaussa albo oba widoki. Dwa ostatnie warianty są dostępne w trybie Gaussa. Wygenerowany obraz można otworzyć w nowej karcie.
+- Układ przelicza rozmiary zdjęć, liczbę kolumn, zawijanie i odstępy dla każdego z pięciu formatów. Wolne miejsce jest rozdzielane między wiersze lub obszar wykresu i zdjęć. Wysoki format wykorzystuje całą kompozycję.
+- Wykres Gaussa ma osobny obszar krzywej, etykiet i zdjęć. W eksporcie łączonym oba obszary mają niezależnie dopasowane rozmiary.
+- Wspólny pasek zachowuje skróty między Testem, Albumem i NeoListą. Jego kolory zmieniają się wraz z motywem. Jasny ma ciemne złoto, Ciemny granat, a Nocny głęboką czerń.
+- Album rozpoznaje przezroczystość PNG i SVG i dodaje pod grafiką tło zależne od motywu. Zwykłe zdjęcia pozostają bez tego tła.
+
+## Szczegóły eksportu i ograniczenia
+
+- Adresy lokalne są rozwiązywane względem katalogu aplikacji. Ładowanie używa trybu CORS anonymous. Gdy obraz jest niedostępny, blokowany przez CORS albo nie zdąży się załadować w 15 sekund, w eksporcie pojawiają się inicjały. Komunikat pod podglądem informuje o niedostępnych obrazach.
+- Każdy obraz jest sprawdzany na osobnym małym canvasie, aby niedostępny obraz nie zablokował całego PNG. Udane ładowania są zapamiętywane w pamięci strony. Zewnętrzny serwer musi zezwolić na odczyt obrazu przez CORS.
+- Podgląd powstaje poza widocznym canvasem. Zmiana ustawień unieważnia starszy podgląd, a przyciski pozostają nieaktywne do ukończenia aktualnego obrazu.
+- Przy bardzo dużej liczbie profili zdjęcia i nazwy mogą być małe. Wyłączenie nazw lub wybór większego kadru może poprawić czytelność. Jeśli zawartość nie mieści się nawet po skalowaniu, aplikacja pokazuje komunikat.
+- Kopiowanie do schowka zależy od obsługi i uprawnień przeglądarki. Otwieranie PNG używa adresu obrazu utworzonego w pamięci przeglądarki.
+- Przezroczystość jest wykrywana przez próbkowanie pikseli PNG i SVG. Jeśli zewnętrzny obraz nie pozwala odczytać pikseli, otrzymuje tło zachowawczo. Motyw Nocny używa szarego tła.
+
+## Poprzednia aktualizacja nawigacji
+
+- Wszystkie siedem stron ma wspólny, ciemny pasek z logo, nazwą bieżącego widoku i przełącznikiem motywu. Pasek pozostaje widoczny podczas przewijania. Logo ma jasne podłoże zapewniające czytelność.
+- Test pokazuje skróty do Albumu i NeoListy. Album pokazuje Test i NeoListę, a NeoLista pokazuje Test i Album. Bieżący widok jest oznaczony etykietą i nie jest powielony jako link. Nie ma dodatkowej akcji powrotu do testu obok linku Test.
+- Skróty z quizu otwierają się w nowej karcie, aby zachować rozpoczęty test. Pozostałe skróty działają w bieżącej karcie. Porównywarka i kompas prowadzą bezpośrednio do wyników testu, a kompas zachowuje skrót do porównywarki.
+- Na telefonach elementy paska układają się w wierszach. Na tabletach narzędzia quizu mają własny wiersz. Język, postęp i przycisk deweloperski pozostają dostępne. W osadzonym widoku wyników dodatkowy pasek jest ukryty.
+- Ciemny motyw ma gradient od granatu do ciemnego indygo. Niebieski `#0182BA` pozostał akcentem obramowań i aktywnych elementów. Tekst na przyciskach i kartach dostosowano do ciemnego tła. Jasny i Nocny pozostają dostępne.
+
+## Pozostałe zmiany zachowane z poprzedniej aktualizacji
+
+- Jeden przełącznik cykliczny udostępnia Jasny, Ciemny i Nocny. Wybór trafia do klucza `theme`. Dawny klucz `neolista.theme` jest odczytywany, gdy nie ma poprawnej wartości głównej.
+- Quiz ma jeden przełącznik. Karty rankingów mają wspólny układ, a rozwijanie pokazuje dalsze pozycje.
+- Quiz, Album i NeoLista korzystają ze wspólnego renderowania znaczników profili i artykułów. Brak lub niejednoznaczność celu pozostawia czytelną etykietę.
+- Album nie pokazuje filtra „Tylko ze zdjęciem”. Sortowanie aktualizacji używa `asOfDate`, umieszcza niepoprawne i brakujące daty na końcu i zachowuje kolejność przy remisach.
+- Karty Albumu otrzymują delikatny akcent z maksymalnie trzech kolorów obrazu. Wynik próbkowania jest zapamiętywany według adresu obrazu.
+- NeoLista używa infoboksu Albumu i wspólnych kolorów powierzchni. Moduły obliczeń, przydzielania poziomów i zapisu rankingu pozostały bez zmian.
+
+## Pliki dodane i zmodyfikowane
+
+Poniższa lista obejmuje wszystkie różnice względem pierwotnego archiwum. Gwiazdka oznacza plik zmieniony w najnowszej aktualizacji eksportu i wyglądu.
+
+| Ścieżka | Rodzaj | Co zmieniono |
+|---|---|---|
+| `album/album.css` ★ | Zmieniony | Tło przezroczystych avatarów według motywu. |
+| `album/album.html` | Zmieniony | Wspólny pasek w starszym wejściu do Albumu. |
+| `album/album.js` ★ | Zmieniony | Sortowanie aktualizacji, odnośniki, infoboks i akcenty obrazów. |
+| `album/index.html` | Zmieniony | Wspólny pasek, sortowanie aktualizacji i usunięcie filtra zdjęć. |
+| `comparison.html` | Zmieniony | Wspólny pasek porównywarki i przejście do wyników testu. |
+| `compass.html` | Zmieniony | Wspólny pasek kompasu z zachowaniem skrótu do porównywarki. |
+| `dependency-map.html` | Zmieniony | Wspólny pasek mapy zależności. |
+| `index.html` | Zmieniony | Wspólny pasek quizu, język i narzędzia testu. |
+| `js/comparison/comparison-page.js` | Zmieniony | Usunięcie osobnej obsługi motywu porównywarki. |
+| `js/compass/compass-page.js` | Zmieniony | Usunięcie osobnej obsługi motywu kompasu. |
+| `js/shared/image-palette.js` | Dodany | Próbkowanie kolorów obrazów, pamięć wyników i obsługa błędów. |
+| `js/shared/profile-content.js` | Dodany | Bezpieczne odnośniki do profili i artykułów oraz wspólny infoboks. |
+| `js/shared/site-header.css` ★ | Dodany | Pasek w kolorach trzech motywów, kontrast i układ na małych ekranach. |
+| `js/shared/site-header.js` | Dodany | Budowanie paska, oznaczenie bieżącej strony i linki do pozostałych widoków. |
+| `js/shared/theme.css` | Dodany | Kolory trzech motywów, wygląd kart i przycisków. Ciemny motyw ma granatowe tło i niebieskie akcenty. |
+| `js/shared/theme.js` | Dodany | Wspólny wybór motywu, zapis, migracja i synchronizacja między kartami. |
+| `js/tools/dependency-map.js` | Zmieniony | Usunięcie osobnej obsługi motywu mapy. |
+| `neolista.html` ★ | Zmieniony | Wspólny pasek, zasoby motywu i wybór wariantu eksportu. |
+| `neolista/scripts/app.js` ★ | Zmieniony | Wspólny motyw, infoboks oraz obsługa podglądu, pobierania i otwierania PNG. |
+| `neolista/scripts/exporter.js` ★ | Zmieniony | Ładowanie zdjęć i skalowanie trzech wariantów PNG. |
+| `neolista/styles.css` ★ | Zmieniony | Układ ustawień eksportu i stany przycisków. |
+| `quiz/scripts/app-features.js` | Zmieniony | Usunięcie obsługi starego duplikatu przełącznika. |
+| `quiz/scripts/architecture-refresh.js` | Zmieniony | Usunięcie niezależnej obsługi motywu. |
+| `quiz/scripts/modernization.js` | Zmieniony | Linki w oknach profili i przeniesienie przycisku deweloperskiego do paska. |
+| `quiz/scripts/product-ux.js` | Zmieniony | Postęp testu w pasku i odświeżanie licznika wybranych pytań. |
+| `quiz/scripts/results-dashboard.js` | Zmieniony | Spójne karty rankingu, obsługa klawiatury i rozwijania. |
+| `quiz/scripts/script.js` | Zmieniony | Usunięcie starego przełącznika i renderowanie linków w prostych oknach. |
+
+Przy pakowaniu usunięto z archiwum również `images/Ideologie/Socjalizm_o_chinskiej_specyfice.svg`. Był to identyczny bajtowo duplikat pliku zapisanego małymi literami. Zachowano nazwę używaną w danych, dzięki czemu archiwum można wypakować w Windows.
+
+## Szczegóły i ograniczenia
+
+- Motyw synchronizuje się między kartami tej samej witryny przez zdarzenie `storage`. Gdy pamięć lokalna jest zablokowana, wybór działa do zamknięcia strony.
+- Pasek korzysta ze wspólnego skryptu i arkusza stylów. Jego wysokość jest mierzona przy zmianie rozmiaru, aby przewijane sekcje nie chowały się pod nagłówkiem.
+- Daty są odczytywane w formatach `DD.MM.RRRR`, `DD.MM.RR` i ISO. Dla dwóch cyfr lat zakres 00–69 oznacza lata 2000–2069, a 70–99 lata 1970–1999. Sprawdzana jest poprawność dnia w miesiącu. Sortowanie ISO porównuje dzień kalendarzowy.
+- Obrazy są próbkowane w pobliżu widocznego obszaru. Błędy ładowania, brak zgody CORS lub brak dostępu do canvas pozostawiają domyślne tło motywu. Udane i nieudane próby są zapamiętywane do zamknięcia strony.
+- Odnośniki są tworzone jako elementy DOM. Nierozpoznane cele są wyświetlane jako tekst.
+- Aplikację należy uruchamiać przez lokalny serwer HTTP, ponieważ istniejący mechanizm pobiera pliki JSON przez `fetch`.
+
+## Weryfikacja
+
+Archiwum zostało ponownie wypakowane. Porównano sumy kontrolne 27 dodanych i zmienionych plików oraz sprawdzono składnię 37 skryptów JavaScript.
+
+W lokalnym Chrome sprawdzono migrację i przełączanie motywów, obecność jednego przełącznika na każdej stronie, skróty quizu, rozpoczęcie krótkiego testu i widoczność postępu oraz języka. Sprawdzono szerokości 320, 390, 768 i 1365 pikseli. W wykonanym teście nie odnotowano wyjątków JavaScript ani poziomego przewijania na sprawdzonych wąskich ekranach.
+
+Sprawdzono także sortowanie niepoprawnych i równych dat, palety obrazów, infoboksy, przejście do profilu z okna quizu i rozwijanie rankingu. Wyniki quizu wywołano bez pełnego ręcznego wypełnienia testu. Nie sprawdzono wszystkich historycznych zapisów użytkowników ani wszystkich zewnętrznych źródeł obrazów.
+
+## Weryfikacja eksportu
+
+Sprawdzono ścieżki wszystkich 450 obrazów względem nazw w archiwum. W Chrome wygenerowano PNG dla pięciu formatów i trzech wariantów z 450 profilami. Sprawdzono też rozkłady z 3, 7 i 12 poziomami, puste poziomy oraz skupienie profili w jednym poziomie. Sprawdzono zastępcze inicjały dla brakującego obrazu i zawartość nagłówka pliku PNG.
+
+Przetestowano okno eksportu, otwarcie obrazu w nowej karcie oraz kolory paska i przezroczystych avatarów w trzech motywach. Wyniki dotyczą lokalnego serwera HTTP i Chrome. Zewnętrzne serwery obrazów mogą mieć inne ustawienia CORS.
+
+## Krótka lista do ręcznego sprawdzenia
+
+- [ ] Przełącz trzy motywy na każdej stronie, odśwież kartę i sprawdź zapis.
+- [ ] Na telefonie sprawdź logo, skróty, język i postęp podczas przewijania quizu.
+- [ ] Otwórz Album i NeoListę z rozpoczętego quizu. Sprawdź, czy test pozostał otwarty.
+- [ ] Sprawdź skróty między Testem, Albumem i NeoListą oraz przejście do wyników z kompasu i porównywarki.
+- [ ] W wynikach rozwiń ranking i kliknij link do innego profilu.
+- [ ] W Albumie zmień sortowanie na aktualizacje i sprawdź wyszukiwanie oraz ulubione.
+- [ ] Otwórz profil bez obrazu i z obrazem z innego źródła. Sprawdź czytelność tła.
+- [ ] Wczytaj starszy zapis NeoListy i przenieś profil między poziomami.
+
+
+- [ ] W NeoLiście wybierz tryb Gaussa i sprawdź każdy wariant PNG w formatach 1:1 i 9:16.
+- [ ] Otwórz obraz w nowej karcie, pobierz go i sprawdź zdjęcia.
+- [ ] W Albumie przełącz trzy motywy i sprawdź tło przezroczystego logo.
+
