@@ -420,7 +420,11 @@ const valueColors = {
 function showPopup(message) {
   popup.querySelectorAll('.popup-logo-img, .profile-popup-layout, .popup-profile-tags').forEach(node => node.remove());
   popupText.hidden = false;
-  popupText.innerText = message;
+  popupText.replaceChildren();
+  window.NeoProfileContent.appendLinkedText(popupText, message, {
+    data: typeof politicalProfiles === 'undefined' ? null : politicalProfiles,
+    onOpen: profile => window.showModernProfilePopup?.(profile)
+  });
   popup.querySelector('.popup-content').scrollTop = 0;
   popup.scrollTop = 0;
   popup.classList.remove('hidden');
@@ -707,32 +711,6 @@ function initApp() {
       await activateQuestionData(window.__selectedTestQuestionIds || window.__activeTestQuestionIds || []);
       computeAndDisplayResults();
     } finally { submitBtn.disabled = false; }
-  });
-  initThemeToggle();
-}
-
-function initThemeToggle() {
-  const toggleBtn = document.getElementById('theme-toggle');
-  const root = document.body;
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    root.classList.add('dark');
-    toggleBtn.textContent = '☀️';
-  } else {
-    root.classList.remove('dark');
-    toggleBtn.textContent = '🌙';
-  }
-  toggleBtn.addEventListener('click', () => {
-    if (root.classList.contains('dark')) {
-      root.classList.remove('dark');
-      toggleBtn.textContent = '🌙';
-      localStorage.setItem('theme', 'light');
-    } else {
-      root.classList.add('dark');
-      toggleBtn.textContent = '☀️';
-      localStorage.setItem('theme', 'dark');
-    }
   });
 }
 
