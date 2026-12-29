@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#1e293b">
   <title>NeoAutystyk</title>
-  <script>document.documentElement.classList.toggle('dark',localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matchMedia('(prefers-color-scheme:dark)').matches));document.documentElement.classList.toggle('profile-result-embed',new URLSearchParams(location.search).has('embed'));</script>
+<script>document.documentElement.classList.toggle('profile-result-embed',new URLSearchParams(location.search).has('embed'));</script>
   <link rel="icon" type="image/svg+xml" href="images/ALogo.svg">
   <link rel="stylesheet" href="styles/app/style.css">
   <link rel="stylesheet" href="styles/compass/compass.css">
@@ -18,15 +18,23 @@
   <link rel="stylesheet" href="styles/app/results-polish.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="js/shared/theme.js"></script>
+  <script src="js/shared/profile-content.js"></script>
+  <link rel="stylesheet" href="js/shared/theme.css">
+  <script defer src="js/shared/site-header.js"></script>
+  <link rel="stylesheet" href="js/shared/site-header.css">
 </head>
 <body>
-  <button id="floating-theme-toggle" class="floating-theme-toggle" type="button" aria-label="Przełącz tryb jasny lub ciemny">🌙</button>
+  <header class="site-header" data-site-header="quiz">
+    <div data-header-extra data-quiz-header-tools>
+      <div data-quiz-header-controls>
+        <select id="language-select" class="language-select" aria-label="Wybierz język">
+          <option value="pl">🥟 Polski</option><option value="en">🍔 English</option>
+        </select>
+      </div>
+    </div></header>
   <section id="landing-page" class="landing-page" aria-labelledby="landing-title">
     <div class="app-hub">
-      <header class="hub-header">
-        <a class="hub-brand" href="#top" aria-label="NeoAutystyk — strona główna"><img src="images/ALogo.svg" alt="" class="landing-logo"><span>NeoAutystyk</span></a>
-        <div class="hub-header-actions"><a class="hub-album-link" href="album/index.html" target="_blank" rel="noopener noreferrer">Album ↗</a><a class="hub-album-link" href="neolista.html" target="_blank" rel="noopener noreferrer">NeoLista ↗</a><span class="hub-status"><i></i> narzędzie analityczne</span><button id="hub-theme-toggle" class="icon-action" type="button" aria-label="Przełącz motyw">◐</button></div>
-      </header>
       <section class="hub-hero">
         <div class="hub-copy">
           <p class="landing-kicker">POLITYCZNY PROFIL WARTOŚCI</p>
@@ -60,20 +68,6 @@
   </section>
   <div class="container">
     <header>
-      <div class="header-top">
-        <div class="logo-title">
-          <img src="images/ALogo.svg" alt="Logo NeoAutystyk" class="site-logo" loading="eager">
-          <h1>NeoAutystyk</h1>
-        </div>
-        <div class="header-controls">
-          <a class="header-album-link" href="album/index.html" target="_blank" rel="noopener noreferrer">Album ↗</a><a class="header-album-link" href="neolista.html" target="_blank" rel="noopener noreferrer">NeoLista ↗</a>
-          <select id="language-select" class="language-select" aria-label="Wybierz język">
-            <option value="pl">🥟 Polski</option>
-            <option value="en">🍔 English</option>
-          </select>
-          <button id="theme-toggle" class="theme-toggle" aria-label="Przełącz tryb jasny/ciemny">🌙</button>
-        </div>
-      </div>
       <div class="disclaimer" id="disclaimer">
       <p><strong>⚠️ Informacja przed testem</strong></p>
       <p>Niektóre tezy w tym teście mogą zawierać ukryte presupozycje - np. zakładać istnienie państwa, własności prywatnej, walki klasowej lub inny punkt wyjścia, z którym możesz się nie zgadzać.</p>
