@@ -1,0 +1,291 @@
+/* Shared colors and controls. Page styles use these variables for their surfaces. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --neo-bg: #F9D909;
+  --neo-bg-end: #e9c409;
+  --neo-page-ink: #211b08;
+  --neo-card: #fff9d8;
+  --neo-soft: #fff3ad;
+  --neo-raised: #fffce9;
+  --neo-ink: #211b08;
+  --neo-muted: #51461c;
+  --neo-line: #b49b28;
+  --neo-accent: #644500;
+  --neo-accent-ink: #fff9db;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --neo-bg: #10172b;
+  --neo-bg-end: #182440;
+  --neo-page-ink: #e6efff;
+  --neo-blue: #0182ba;
+  --neo-card: #172541;
+  --neo-soft: #203354;
+  --neo-raised: #294467;
+  --neo-ink: #f1f6ff;
+  --neo-muted: #bdcfe5;
+  --neo-line: #36557a;
+  --neo-accent: #a7e4ff;
+  --neo-accent-ink: #082538;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --neo-bg: #101010;
+  --neo-bg-end: #191919;
+  --neo-page-ink: #f1f1f1;
+  --neo-card: #1d1d1d;
+  --neo-soft: #272727;
+  --neo-raised: #303030;
+  --neo-ink: #f4f4f4;
+  --neo-muted: #bdbdbd;
+  --neo-line: #505050;
+  --neo-accent: #b8dfff;
+  --neo-accent-ink: #102538;
+}
+:root[data-theme], :root[data-theme] body {
+  --ink: var(--neo-ink);
+  --muted: var(--neo-muted);
+  --paper: var(--neo-bg);
+  --card: var(--neo-card);
+  --card-soft: var(--neo-soft);
+  --surface: var(--neo-card);
+  --surface-soft: var(--neo-soft);
+  --brand: var(--neo-accent);
+  --brand-2: var(--neo-accent);
+  --primary-color: var(--neo-accent);
+  --text-color: var(--neo-ink);
+  --bg-color: var(--neo-bg);
+  --border-color: var(--neo-line);
+  --compass-ink: var(--neo-ink);
+  --compass-muted: var(--neo-muted);
+  --compass-line: var(--neo-line);
+  --compass-card: var(--neo-card);
+  --compass-soft: var(--neo-soft);
+  --compass-accent: var(--neo-accent);
+  --line: var(--neo-line);
+  --accent: var(--neo-accent);
+  --accent-dark: var(--neo-accent);
+  --accent-soft: var(--neo-soft);
+  --bg: var(--neo-bg);
+  --panel: var(--neo-card);
+  --panel-2: var(--neo-soft);
+  --panel-3: var(--neo-raised);
+  --line-soft: var(--neo-line);
+  --text: var(--neo-ink);
+  --dim: var(--neo-muted);
+  --accent-strong: var(--neo-accent);
+  --accent-ink: var(--neo-accent-ink);
+  --bg-gradient-start: var(--neo-bg);
+  --bg-gradient-end: var(--neo-bg-end);
+  --text-primary: var(--neo-ink);
+  --text-secondary: var(--neo-muted);
+  --card-bg: var(--neo-card);
+  --card-bg-hover: var(--neo-raised);
+  --card-border: var(--neo-line);
+  --btn-bg: var(--neo-soft);
+  --btn-hover: var(--neo-raised);
+  --desc-bg: var(--neo-soft);
+  --desc-border: var(--neo-line);
+  --ranking-hover: var(--neo-raised);
+  --rank-percent-bg: var(--neo-soft);
+  --popup-bg: var(--neo-card);
+  --link-color: var(--neo-accent);
+  --footer-color: var(--neo-page-ink);
+  --footer-border: var(--neo-line);
+  --warm-page: var(--neo-bg);
+  --warm-ink: var(--neo-ink);
+  --warm-muted: var(--neo-muted);
+  --warm-card: var(--neo-card);
+  --warm-line: var(--neo-line);
+  --warm-accent: var(--neo-accent);
+}
+:root[data-theme] body {
+  background: linear-gradient(155deg, var(--neo-bg), var(--neo-bg-end));
+  background-attachment: fixed;
+  color: var(--neo-page-ink);
+}
+:root[data-theme] .landing-page {
+  background: linear-gradient(155deg, var(--neo-bg), var(--neo-bg-end)) !important;
+}
+:root[data-theme="dark"] .app-hub .hub-brand,
+:root[data-theme="dark"] .app-hub .landing-kicker,
+:root[data-theme="dark"] .app-hub .hub-primary-actions .hub-text-link,
+:root[data-theme="dark"] .app-hub .hub-copy h1,
+:root[data-theme="dark"] .app-hub .landing-description,
+:root[data-theme="dark"] .app-hub .hub-status,
+:root[data-theme="dark"] .album-intro h1,
+:root[data-theme="dark"] .album-intro > p,
+:root[data-theme="dark"] .setup-intro > h1,
+:root[data-theme="dark"] .setup-intro .intro-copy {
+  color: var(--neo-page-ink) !important;
+}
+/* Main headings sit on the page background; cards retain their own text colors. */
+:root[data-theme="dark"] body :is(.album-intro, .setup-intro, .hub-header, .landing-page) {
+  color: var(--neo-page-ink);
+}
+[data-theme-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 36px;
+  width: auto;
+  padding: .4rem .7rem;
+  border: 1px solid var(--neo-line);
+  border-radius: 10px;
+  background: var(--neo-card);
+  color: var(--neo-ink);
+  font: 700 .85rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-theme-toggle]:hover { background: var(--neo-raised); }
+input::placeholder, textarea::placeholder { color: var(--neo-muted); opacity: 1; }
+[data-theme-toggle]:focus-visible, .neo-infobox a:focus-visible {
+  outline: 3px solid var(--neo-accent);
+  outline-offset: 3px;
+}
+.neo-infobox {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--neo-line);
+  border-radius: 14px;
+  background: var(--neo-card);
+  color: var(--neo-ink);
+}
+.neo-infobox h3, .neo-infobox .infobox-title { margin: 0 0 .65rem; font-size: 1rem; }
+.neo-infobox dl { margin: 0; }
+.neo-infobox dt {
+  margin-top: .75rem;
+  color: var(--neo-muted);
+  font: 750 .72rem/1.4 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.neo-infobox dd {
+  margin: .15rem 0 0;
+  font: 400 .9rem/1.5 system-ui, sans-serif;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.neo-profile-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: .17em;
+}
+.neo-profile-link:hover { text-decoration-style: solid; }
+.album-grid .profile-card {
+  background: var(--neo-card);
+  color: var(--neo-ink);
+}
+.album-grid .profile-card[data-palette="image"] {
+  background: linear-gradient(125deg, rgba(var(--profile-color-1), .09),
+    rgba(var(--profile-color-2), .045)), var(--neo-card);
+}
+.album-grid .profile-card[data-palette="image"] .profile-card-media {
+  background: linear-gradient(135deg, rgba(var(--profile-color-1), .16),
+    rgba(var(--profile-color-2), .09), rgba(var(--profile-color-3), .05)), var(--neo-soft);
+}
+.album-grid .profile-card[data-palette="image"] {
+  border-color: color-mix(in srgb, rgb(var(--profile-color-1)) 25%, var(--neo-line));
+}
+/* Keep the result cards consistent as their contents vary. */
+.results-dashboard .ranking-item {
+  display: grid;
+  grid-template-columns: 1.65rem 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  min-height: 58px;
+  padding: .65rem .8rem;
+  border: 1px solid var(--neo-line);
+  border-radius: 12px;
+  background: var(--neo-card);
+  color: var(--neo-ink);
+}
+.results-dashboard .ranking-item[hidden] { display: none; }
+#figures-results .ranking-item { grid-template-columns: 1.65rem 34px minmax(0, 1fr) auto; }
+.results-dashboard .ranking-item::before { grid-column: 1; grid-row: 1; }
+.results-dashboard .ranking-item::before { content: attr(data-rank); }
+.results-dashboard .ranking-visual {
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  width: 34px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--neo-soft);
+  color: var(--neo-ink);
+  font-weight: 800;
+}
+.results-dashboard .ranking-item .rank-name { grid-column: 3; grid-row: 1; padding-left: 0; white-space: normal; }
+.results-dashboard .ranking-item .rank-percent { grid-column: 4; grid-row: 1; }
+.results-dashboard .ranking-item .profile-tags { grid-column: 1 / -1; }
+.results-dashboard .ranking-visual > * {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+}
+.results-dashboard .ranking-visual > :is(img, .friend-dot, .figure-portrait-fallback),
+#figures-results .ranking-visual > :is(img, .figure-portrait-fallback) {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.results-dashboard .ranking-item:focus-visible {
+  outline: 3px solid var(--neo-accent);
+  outline-offset: 2px;
+}
+.results-dashboard .ranking-item :is(img, .friend-dot) {
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  object-fit: contain;
+}
+.results-dashboard .ranking-item .rank-name { min-width: 0; overflow-wrap: anywhere; font-weight: 750; }
+.results-dashboard .ranking-item .rank-percent { color: var(--neo-ink); background: var(--neo-soft); }
+.results-dashboard .ranking-more { color: var(--neo-accent); }
+.ranking-collapsed .ranking-item:nth-child(n+6) { display: none !important; }
+.album-header-actions { display: flex; align-items: center; gap: .75rem; }
+:root[data-theme="dark"] .album-grid .profile-card:is([data-type="party"], [data-type="ideology"]),
+:root[data-theme="night"] .album-grid .profile-card:is([data-type="party"], [data-type="ideology"]) {
+  --neo-logo-paper: #f3f5f7;
+}
+.album-grid .profile-card:is([data-type="party"], [data-type="ideology"]) .profile-card-media {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--neo-accent) 8%, transparent),
+    transparent), var(--neo-logo-paper, var(--neo-soft));
+}
+.album-grid .profile-card[data-palette="image"]:is([data-type="party"], [data-type="ideology"]) .profile-card-media {
+  background: linear-gradient(135deg, rgba(var(--profile-color-1), .16),
+    rgba(var(--profile-color-2), .09), rgba(var(--profile-color-3), .05)), var(--neo-logo-paper, var(--neo-soft));
+}
+.hub-continue { color: var(--neo-accent-ink); background: var(--neo-accent); }
+.hub-continue:hover { filter: brightness(.94); }
+.album-tabs button.active, .tag-tab.active, .tag-chip.active, .filter-badge {
+  color: var(--neo-accent-ink);
+}
+:root[data-theme="dark"] body :is(.album-intro .eyebrow, .album-order-note,
+  .setup-intro .eyebrow, .setup-intro .intro-copy) { color: var(--neo-page-ink); }
+.app-shell :is(.panel, .setup-card, .profile-card) { color: var(--neo-ink); }
+#details-dialog { overflow: hidden; }
+#details-dialog .modal-content { overflow: auto; }
+html.profile-result-embed [data-theme-toggle] { display: none; }
+.floating-theme-toggle[data-theme-toggle] { width: auto; height: auto; border-radius: 12px; }
+.profile-meta .neo-infobox, #profile-details > .neo-infobox { margin-top: 1rem; }
+.neo-profile-link.album-content-link { color: inherit; }
+:root[data-theme="dark"] :is(.album-tabs button.active, .tag-tab.active, .tag-chip.active, .filter-badge) {
+  background: #006a99;
+  border-color: var(--neo-blue);
+  color: #fff;
+}
+:root[data-theme="dark"] :is(.hub-continue, .button-primary) {
+  background-color: #006a99;
+  border-color: var(--neo-blue);
+  color: #fff;
+}
+@media (max-width: 540px) {
+  .results-dashboard .ranking-item { gap: .35rem; padding: .5rem; }
+  .album-header-actions { gap: .4rem; }
+}
