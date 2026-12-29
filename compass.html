@@ -4,13 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17233b"><title>NeoAutystyk — Kompas</title>
   <link rel="icon" href="images/ALogo.svg"><link rel="stylesheet" href="styles/app/style.css"><link rel="stylesheet" href="styles/compass/compass-page.css">
+  <script src="js/shared/theme.js"></script>
+  <link rel="stylesheet" href="js/shared/theme.css">
+  <script defer src="js/shared/site-header.js"></script>
+  <link rel="stylesheet" href="js/shared/site-header.css">
 </head>
 <body class="compass-page-body">
-  <header class="compass-page-header">
-    <a class="compass-brand" href="index.html#results"><img src="images/ALogo.svg" alt=""><span>NeoAutystyk</span><small>Kompas</small></a>
-    <nav class="compass-header-links" aria-label="Narzędzia"><a href="comparison.html">Porównywarka ↗</a><a href="album/index.html">Album ↗</a></nav>
-    <button id="compass-theme-toggle" class="theme-toggle" type="button" aria-label="Zmień motyw">🌙</button>
-  </header>
+  <header class="site-header" data-site-header="compass"></header>
+
   <main class="compass-workspace">
     <section class="compass-stage-wrap" aria-label="Kompas polityczny">
       <div class="stage-heading"><div><span>MAPA POGLĄDÓW</span><h1>Kompas polityczny</h1></div><p id="compass-status" aria-live="polite">Wczytywanie wyniku…</p></div>
