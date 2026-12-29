@@ -9,7 +9,7 @@
   }
   function makeSection(id, eyebrow, title, description = '') {
     const section = document.createElement('section');
-    section.id = id; section.className = `results-section results-${id}`;
+    section.id = id; section.className = `results-section results-${id} ${id} ${id.replace(/^results-/, 'result-')}`;
     const heading = document.createElement('div'); heading.className = 'results-section-heading';
     const label = document.createElement('p'); label.className = 'results-eyebrow'; label.textContent = eyebrow;
     const h = document.createElement('h3'); h.textContent = title; heading.append(label, h);
@@ -88,8 +88,40 @@
   function enhanceRankings(dashboard) {
     $$('.ranking-section', dashboard).forEach(section => {
       const list = $('.ranking-list', section); if (!list || section.dataset.dashboardReady) return;
-      section.dataset.dashboardReady = 'true'; [...list.children].forEach((row, index) => { row.dataset.rank = String(index + 1); row.classList.toggle('top-three', index < 3); if (index >= 5) row.hidden = true; });
-      if (list.children.length > 5) { const button = document.createElement('button'); button.type = 'button'; button.className = 'ranking-more'; button.textContent = 'Zobacz więcej'; button.onclick = () => { const open = button.dataset.open !== 'true'; button.dataset.open = String(open); [...list.children].forEach((row, index) => { if (index >= 5) row.hidden = !open; }); button.textContent = open ? 'Pokaż mniej' : 'Zobacz więcej'; }; section.append(button); }
+      section.dataset.dashboardReady = 'true';
+      [...list.children].forEach((row, index) => {
+        row.dataset.rank = String(index + 1);
+        row.classList.toggle('top-three', index < 3);
+        row.tabIndex = 0;
+        row.setAttribute('role', 'button');
+        row.addEventListener('keydown', event => {
+          if (event.target === row && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            row.click();
+          }
+        });
+        const visual = document.createElement('span');
+        visual.className = 'ranking-visual';
+        const image = row.querySelector(':scope > img, :scope > .friend-dot, :scope > .figure-portrait-fallback');
+        if (image) { image.replaceWith(visual); visual.append(image); }
+        else {
+          visual.textContent = row.querySelector('.rank-name')?.textContent.trim().slice(0, 1).toLocaleUpperCase('pl') || '?';
+          visual.setAttribute('aria-hidden', 'true');
+          row.prepend(visual);
+        }
+      });
+      if (list.children.length > 5) {
+        list.classList.add('ranking-collapsed');
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'ranking-more';
+        button.textContent = 'Zobacz więcej'; button.setAttribute('aria-expanded', 'false');
+        button.onclick = () => {
+          const collapsed = list.classList.toggle('ranking-collapsed');
+          button.setAttribute('aria-expanded', String(!collapsed));
+          button.textContent = collapsed ? 'Zobacz więcej' : 'Pokaż mniej';
+        };
+        section.append(button);
+      }
     });
   }
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
