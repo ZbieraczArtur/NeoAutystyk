@@ -25,12 +25,6 @@
     })[type] || 'Profil';
     const selected = () => state.profiles.filter(p => state.selected.has(p.id));
 
-    function applyTheme() {
-        const dark = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.body.classList.toggle('dark', dark);
-        $('comparison-theme').textContent = dark ? '☀️' : '🌙';
-    }
-
     function parse(raw) {
         const map = new Map();
         let m;
@@ -271,10 +265,6 @@
             $('comparison-title').textContent = 'Nie udało się wczytać porównywarki';
         }
     }
-    $('comparison-theme').onclick = () => {
-        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'light' : 'dark');
-        applyTheme();
-    };
     $('profile-search').oninput = picker;
     document.querySelectorAll('.profile-type-toggles input').forEach(x => x.onchange = picker);
     ['comparison-search', 'comparison-filter'].forEach(id => $(id).addEventListener(id === 'comparison-search' ? 'input' : 'change', render));
@@ -295,6 +285,5 @@
     };
     $('copy-view').onclick = () => navigator.clipboard?.writeText($('comparison-list').innerText);
     $('profile-modal-close').onclick = () => $('profile-modal').close();
-    applyTheme();
     load();
 })();
