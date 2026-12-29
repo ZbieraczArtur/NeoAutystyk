@@ -40,12 +40,6 @@
         })));
     };
 
-    function theme() {
-        const d = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme:dark)').matches);
-        document.body.classList.toggle('dark', d);
-        $('map-theme').textContent = d ? '☀️' : '🌙';
-    }
-
     function render() {
         const c = $('map-canvas');
         c.style.transform = `translate(${state.x}px,${state.y}px) scale(${state.zoom})`;
@@ -138,10 +132,5 @@
         state.zoom = Math.max(.25, Math.min(1.8, state.zoom * (e.deltaY < 0 ? 1.12 : .89)));
         render();
     };
-    $('map-theme').onclick = () => {
-        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'light' : 'dark');
-        theme();
-    };
-    theme();
     load();
 })();
