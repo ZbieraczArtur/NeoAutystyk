@@ -276,8 +276,6 @@
   function initLandingAndTheme() {
     if (location.hash !== '#results') document.body.classList.add('landing-active');
     document.getElementById('start-full-test')?.addEventListener('click', () => { document.body.classList.remove('landing-active'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    const floating = document.getElementById('floating-theme-toggle');
-    floating?.addEventListener('click', () => { document.getElementById('theme-toggle')?.click(); setTimeout(() => { floating.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; }, 0); });
   }
   initLandingAndTheme();
 
