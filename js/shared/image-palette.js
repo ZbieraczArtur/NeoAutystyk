@@ -3,6 +3,8 @@
   'use strict';
   const cache = new Map();
   const pending = new WeakMap();
+  const profileCache = new Map();
+  const requests = new WeakMap();
   function sample(url) {
     if (cache.has(url)) return cache.get(url);
     const request = new Promise(resolve => {
@@ -58,7 +60,24 @@
       if (url) apply(entry.target, url);
     }
   }, { rootMargin: '200px' }) : null;
+  function applyTo(element, profileId, url) {
+    const token = {};
+    requests.set(element, token);
+    delete element.dataset.palette;
+    for (let i = 1; i <= 3; i++) element.style.removeProperty('--profile-color-' + i);
+    if (!url) return;
+    const key = JSON.stringify([profileId, url]);
+    if (!profileCache.has(key)) profileCache.set(key, sample(url));
+    profileCache.get(key).then(colors => {
+      if (!colors || requests.get(element) !== token) return;
+      for (let i = 0; i < 3; i++) {
+        element.style.setProperty('--profile-color-' + (i + 1), (colors[i] || colors[colors.length - 1]).join(', '));
+      }
+      element.dataset.palette = 'image';
+    });
+  }
   window.NeoImagePalette = {
+    applyTo,
     observe(card, url) {
       if (!url) return;
       pending.set(card, url);
