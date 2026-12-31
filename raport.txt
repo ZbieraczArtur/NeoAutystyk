@@ -1,5 +1,38 @@
 -----
 
+Data: 31.12.2026
+
+ZAKRES ZMIAN — ALBUM I HIPERŁĄCZA
+
+1. Filtry na urządzeniach mobilnych
+   Panel i jego tło znajdują się nad przyklejonym nagłówkiem strony. Nagłówek panelu pozostaje widoczny podczas przewijania i uwzględnia górny bezpieczny obszar ekranu. Przycisk zamknięcia ma obszar 44 × 44 px. Kliknięcie tła, przycisku × lub naciśnięcie Escape zamyka panel i przywraca fokus na przycisk filtrów. Przejście przez próg szerokości widoku zamyka otwarty panel i usuwa blokadę przewijania.
+
+2. Tło profili
+   Usunięto indywidualne tła logo i gradienty kart. Karty, obszary obrazków oraz okno profilu korzystają z bazowych kolorów aktywnego motywu. Sekcje treści zachowują kolory powierzchni motywu.
+
+3. Akcent kolorystyczny w oknie profilu
+   Próbkowanie canvas wybiera do trzech kolorów obrazu. Wyniki są buforowane w pamięci według adresu obrazu oraz pary identyfikator profilu i adres obrazu. Okno nakłada delikatny gradient na gradient motywu. Błąd ładowania, brak dostępu CORS lub brak danych pikseli pozostawia gradient motywu. Spóźniony wynik próbkowania nie zmienia kolorów innego profilu.
+
+4. Hiperłącza
+   Wspólny resolver przypisuje typ na podstawie kolekcji profilu i obsługuje prefiksy party, ideology, figure i user. Linki w treści i infoboxach otrzymują wspólne style z osobnymi paletami dla motywów jasnego, ciemnego i nocnego. Usunięto regułę dziedziczenia koloru, która przesłaniała kolory typów.
+
+PLIKI ZMIENIONE
+   album/index.html, album/album.html — bezpieczny obszar ekranu i tło panelu filtrów.
+   album/album.css — warstwy panelu, powierzchnie kart i akcent okna profilu.
+   album/album.js — obsługa panelu, zamykania i zastosowania palety w oknie.
+   js/shared/image-palette.js — buforowanie palet i ochrona przed spóźnionymi wynikami.
+   js/shared/profile-content.js — typowanie linków według kolekcji.
+   js/shared/theme.css — palety linków i usunięcie nadpisujących teł oraz kolorów.
+   raport.txt — niniejszy wpis.
+
+WERYFIKACJA
+   W Chrome z emulacją ekranu 390 × 844 sprawdzono trafienie w przycisk × oraz zamykanie przez ×, tło i Escape. Sprawdzono cztery różne kolory linków w każdym motywie, otwieranie profilu z infoboxu i powrót do poprzedniego profilu. Sprawdzono gradient przy poprawnym obrazie, błędzie ładowania i blokadzie CORS. Strony główna i NeoLista wczytały wspólną obsługę profili i nagłówek bez nieprzechwyconych wyjątków.
+   Obliczenia kontrastu kolorów linków na bazowych powierzchniach motywów, z uwzględnieniem skrajnych jasnych i ciemnych nakładek o kryciu 12%, dały minimum 4,60:1 dla czterech typów.
+   Przy pakowaniu pominięto identyczny bajtowo duplikat images/Ideologie/Socjalizm_o_chinskiej_specyfice.svg. Zachowano nazwę zapisaną małymi literami, używaną w danych, aby umożliwić wypakowanie w Windows.
+
+
+-----
+
 Data: 14.11.2026
 
 ZAKRES ZMIAN
