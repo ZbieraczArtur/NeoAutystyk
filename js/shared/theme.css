@@ -175,21 +175,6 @@ input::placeholder, textarea::placeholder { color: var(--neo-muted); opacity: 1;
   text-underline-offset: .17em;
 }
 .neo-profile-link:hover { text-decoration-style: solid; }
-.album-grid .profile-card {
-  background: var(--neo-card);
-  color: var(--neo-ink);
-}
-.album-grid .profile-card[data-palette="image"] {
-  background: linear-gradient(125deg, rgba(var(--profile-color-1), .09),
-    rgba(var(--profile-color-2), .045)), var(--neo-card);
-}
-.album-grid .profile-card[data-palette="image"] .profile-card-media {
-  background: linear-gradient(135deg, rgba(var(--profile-color-1), .16),
-    rgba(var(--profile-color-2), .09), rgba(var(--profile-color-3), .05)), var(--neo-soft);
-}
-.album-grid .profile-card[data-palette="image"] {
-  border-color: color-mix(in srgb, rgb(var(--profile-color-1)) 25%, var(--neo-line));
-}
 /* Keep the result cards consistent as their contents vary. */
 .results-dashboard .ranking-item {
   display: grid;
@@ -249,18 +234,6 @@ input::placeholder, textarea::placeholder { color: var(--neo-muted); opacity: 1;
 .results-dashboard .ranking-more { color: var(--neo-accent); }
 .ranking-collapsed .ranking-item:nth-child(n+6) { display: none !important; }
 .album-header-actions { display: flex; align-items: center; gap: .75rem; }
-:root[data-theme="dark"] .album-grid .profile-card:is([data-type="party"], [data-type="ideology"]),
-:root[data-theme="night"] .album-grid .profile-card:is([data-type="party"], [data-type="ideology"]) {
-  --neo-logo-paper: #f3f5f7;
-}
-.album-grid .profile-card:is([data-type="party"], [data-type="ideology"]) .profile-card-media {
-  background: linear-gradient(140deg, color-mix(in srgb, var(--neo-accent) 8%, transparent),
-    transparent), var(--neo-logo-paper, var(--neo-soft));
-}
-.album-grid .profile-card[data-palette="image"]:is([data-type="party"], [data-type="ideology"]) .profile-card-media {
-  background: linear-gradient(135deg, rgba(var(--profile-color-1), .16),
-    rgba(var(--profile-color-2), .09), rgba(var(--profile-color-3), .05)), var(--neo-logo-paper, var(--neo-soft));
-}
 .hub-continue { color: var(--neo-accent-ink); background: var(--neo-accent); }
 .hub-continue:hover { filter: brightness(.94); }
 .album-tabs button.active, .tag-tab.active, .tag-chip.active, .filter-badge {
@@ -274,7 +247,6 @@ input::placeholder, textarea::placeholder { color: var(--neo-muted); opacity: 1;
 html.profile-result-embed [data-theme-toggle] { display: none; }
 .floating-theme-toggle[data-theme-toggle] { width: auto; height: auto; border-radius: 12px; }
 .profile-meta .neo-infobox, #profile-details > .neo-infobox { margin-top: 1rem; }
-.neo-profile-link.album-content-link { color: inherit; }
 :root[data-theme="dark"] :is(.album-tabs button.active, .tag-tab.active, .tag-chip.active, .filter-badge) {
   background: #006a99;
   border-color: var(--neo-blue);
@@ -288,4 +260,44 @@ html.profile-result-embed [data-theme-toggle] { display: none; }
 @media (max-width: 540px) {
   .results-dashboard .ranking-item { gap: .35rem; padding: .5rem; }
   .album-header-actions { gap: .4rem; }
+}
+
+/* Entity link colors are shared by Album, infoboxes and profile popups. */
+:root, :root[data-theme="light"] {
+  --link-figure: #053d32;
+  --link-ideology: #39186e;
+  --link-party: #592400;
+  --link-user: #651532;
+  --link-article: #10366d;
+}
+:root[data-theme="dark"] {
+  --link-figure: #78e2bd;
+  --link-ideology: #ccb5ff;
+  --link-party: #ffb66c;
+  --link-user: #ff9fcb;
+  --link-article: #8acbff;
+}
+:root[data-theme="night"] {
+  --link-figure: #65ddba;
+  --link-ideology: #bca5ff;
+  --link-party: #ffb76c;
+  --link-user: #ff93c2;
+  --link-article: #83c6ff;
+}
+a.neo-profile-link.album-content-link {
+  color: var(--neo-accent);
+  font-weight: 750;
+  text-decoration: underline dotted;
+  text-underline-offset: .16em;
+}
+a.neo-profile-link.album-content-link--figure { color: var(--link-figure); }
+a.neo-profile-link.album-content-link--ideology { color: var(--link-ideology); }
+a.neo-profile-link.album-content-link--party { color: var(--link-party); }
+a.neo-profile-link.album-content-link--user { color: var(--link-user); }
+a.neo-profile-link.album-content-link--article { color: var(--link-article); }
+a.neo-profile-link.album-content-link:hover { text-decoration-style: solid; }
+a.neo-profile-link.album-content-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
