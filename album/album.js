@@ -15,7 +15,6 @@
   const dialog = $('#profile-dialog');
   const view = $('#profile-view');
   const collator = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
-  const transparencyCache = new Map();
   const selectedTags = new Map();
   const groupLogic = new Map();
   let db = null;
@@ -96,31 +95,6 @@
     return badge;
   }
 
-  function hasTransparency(img) {
-    const url = img.currentSrc || img.src;
-    if (transparencyCache.has(url)) return transparencyCache.get(url);
-    // Sample alpha only for formats that commonly carry a transparent background.
-    const candidate = /\.(png|svg)(?:[?#]|$)/i.test(url) || /^data:image\/(png|svg\+xml)/i.test(url);
-    let transparent = false;
-    if (candidate) {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 32;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, 32, 32);
-        const pixels = ctx.getImageData(0, 0, 32, 32).data;
-        for (let i = 3; i < pixels.length; i += 4) {
-          if (pixels[i] < 245) { transparent = true; break; }
-        }
-      } catch {
-        // Cross-origin images may display while their pixels cannot be read.
-        transparent = true;
-      }
-    }
-    transparencyCache.set(url, transparent);
-    return transparent;
-  }
-
   function image(profile, className) {
     const initial = (profile.name || '?').trim().slice(0, 1).toLocaleUpperCase('pl');
     if (!profile.logo) return make('div', `profile-placeholder ${className || ''}`, initial);
@@ -128,7 +102,6 @@
     img.className = className || '';
     img.alt = '';
     img.loading = 'lazy';
-    img.addEventListener('load', () => img.classList.toggle('transparent-avatar', hasTransparency(img)), { once: true });
     img.addEventListener('error', () => img.replaceWith(make('div', `profile-placeholder ${className || ''}`, initial)), { once: true });
     try { img.src = new URL(profile.logo, projectRootUrl).href; }
     catch { return make('div', `profile-placeholder ${className || ''}`, initial); }
@@ -366,7 +339,6 @@
     $('#album-count').textContent = `${list.length} ${list.length === 1 ? 'profil' : 'profili'} · ${TYPE_LABEL[active].toLocaleLowerCase('pl')}`;
     $('#album-order-note').textContent = sort === 'date-asc' ? 'Od najstarszej dostępnej daty' : sort === 'date-desc' ? 'Od najnowszej dostępnej daty' : sort === 'updated-desc' ? 'Od ostatniej aktualizacji · brak dat na końcu' : '';
     renderActiveFilters();
-    window.NeoImagePalette.reset();
     root.replaceChildren();
     if (!list.length) { root.append(make('p', 'album-empty', 'Nie znaleziono profili. Zmień wyszukiwanie lub filtry.')); return; }
     list.forEach(profile => {
@@ -390,9 +362,6 @@
       const cardDate = dateBadge(profile, 'profile-as-of-badge--card');
       if (cardDate) card.append(cardDate);
       card.append(favorite); root.append(card);
-      if (profile.logo) {
-        try { window.NeoImagePalette.observe(card, new URL(profile.logo, projectRootUrl).href); } catch { /* Invalid image URL. */ }
-      }
     });
   }
 
@@ -402,6 +371,9 @@
     const nextProfileId = profileId(profile);
     if (currentProfileId && currentProfileId !== nextProfileId && !fromHistory) profileHistory.push(currentProfileId);
     currentProfileId = nextProfileId;
+    let imageUrl = '';
+    try { if (profile.logo) imageUrl = new URL(profile.logo, projectRootUrl).href; } catch { /* Use the theme gradient. */ }
+    window.NeoImagePalette.applyTo(dialog, nextProfileId, imageUrl);
     view.replaceChildren(); view.className = 'profile-full';
     const hero = make('header', 'profile-hero');
     const heroMedia = make('div', 'profile-hero-media'); heroMedia.append(image(profile, 'profile-hero-image'));
@@ -467,13 +439,33 @@
     selectedTags.clear(); groupLogic.clear(); tagLogic = 'or'; minimumTags = 1; updateYearStatus(); renderTags(); renderGrid(); $('#album-search').focus();
   };
   $('#album-random').onclick = () => { const list = filtered(); if (list.length) openProfile(profileId(list[Math.floor(Math.random() * list.length)])); };
-  $('#filters-toggle').onclick = () => {
-    const panel = $('#album-sidebar'); const opening = panel.hidden;
-    panel.hidden = !opening; $('#filters-toggle').setAttribute('aria-expanded', String(opening));
-    if (opening && matchMedia('(max-width: 700px)').matches) { document.body.classList.add('filters-open'); panel.setAttribute('aria-modal', 'true'); $('#filters-close').focus(); }
-    if (!opening) { document.body.classList.remove('filters-open'); $('#filters-toggle').focus(); }
-  };
-  $('#filters-close').onclick = () => { $('#album-sidebar').hidden = true; $('#album-sidebar').removeAttribute('aria-modal'); $('#filters-toggle').setAttribute('aria-expanded', 'false'); document.body.classList.remove('filters-open'); $('#filters-toggle').focus(); };
+  const mobileFilters = matchMedia('(max-width: 700px)');
+  const panel = $('#album-sidebar');
+  const filterToggle = $('#filters-toggle');
+  const backdrop = $('#filters-backdrop');
+  function setFiltersOpen(open, restoreFocus = true) {
+    const modal = open && mobileFilters.matches;
+    panel.hidden = !open;
+    filterToggle.setAttribute('aria-expanded', String(open));
+    backdrop.hidden = !modal;
+    document.body.classList.toggle('filters-open', modal);
+    if (modal) {
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-modal', 'true');
+      panel.scrollTop = 0;
+      $('#filters-close').focus({ preventScroll: true });
+    } else {
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-modal');
+    }
+    if (!open && restoreFocus) filterToggle.focus({ preventScroll: true });
+  }
+  filterToggle.onclick = () => setFiltersOpen(panel.hidden);
+  $('#filters-close').onclick = () => setFiltersOpen(false);
+  backdrop.onclick = () => setFiltersOpen(false);
+  mobileFilters.addEventListener('change', () => {
+    if (!panel.hidden) setFiltersOpen(false, false);
+  });
   document.querySelectorAll('[name="tag-logic"]').forEach(input => input.addEventListener('change', () => { tagLogic = input.value; renderTags(); renderGrid(); }));
   $('#tag-threshold').addEventListener('input', event => { minimumTags = Number(event.target.value); updateLogicControls(); renderGrid(); });
   $('#album-search').addEventListener('input', renderGrid);
@@ -491,7 +483,7 @@
   });
   $('.dialog-close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { history.replaceState(null, '', location.pathname + location.search); profileHistory.length = 0; currentProfileId = null; window.scrollTo(0, savedScrollY); });
+  dialog.addEventListener('close', () => { window.NeoImagePalette.applyTo(dialog, '', ''); history.replaceState(null, '', location.pathname + location.search); profileHistory.length = 0; currentProfileId = null; window.scrollTo(0, savedScrollY); });
 
   window.loadPoliticalProfiles({ includeExportCodes: false }).then(data => {
     db = data;
