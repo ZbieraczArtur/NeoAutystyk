@@ -3,6 +3,7 @@
   'use strict';
   const albumUrl = new URL('../../album/index.html', document.currentScript.src);
   const indexes = new WeakMap();
+  const profileTypes = new WeakMap();
   const collections = { party: 'parties', ideology: 'ideologies', figure: 'figures', user: 'users' };
   const labels = {
     birth: 'Data urodzenia', birthdate: 'Data urodzenia', dateofbirth: 'Data urodzenia',
@@ -25,6 +26,7 @@
     const index = new Map();
     for (const [type, collection] of Object.entries(collections)) {
       for (const profile of data[collection] || []) {
+        profileTypes.set(profile, type);
         const shortId = String(profile.id || '').replace(/^(party|ideology|figure|user):/i, '');
         for (const value of [profile.id, shortId, profile.key, profile.name, ...(Array.isArray(profile.aliases) ? profile.aliases : [])]) {
           const key = normalize(value);
@@ -43,7 +45,7 @@
   function resolve(reference, data) {
     const index = indexFor(data);
     if (!index) return null;
-    const match = String(reference).match(/^(party|ideology|figure|user):(.+)$/i);
+    const match = String(reference).trim().match(/^(party|ideology|figure|user):\s*(.+)$/i);
     const scope = match ? match[1].toLowerCase() : '*';
     const key = normalize(match ? match[2] : reference);
     return index.get(scope + ':' + key) || null;
@@ -59,7 +61,8 @@
       if (!profile) host.append(document.createTextNode(label || reference));
       else {
         const link = document.createElement('a');
-        link.className = 'neo-profile-link album-content-link album-content-link--' + (profile.type || kind);
+        const type = profileTypes.get(profile) || (Object.hasOwn(collections, profile.type) ? profile.type : kind);
+        link.className = 'neo-profile-link album-content-link album-content-link--' + type;
         const id = profile.id || profile.key || profile.name;
         link.href = albumUrl.href + '#' + encodeURIComponent(id);
         link.textContent = label || profile.name;
